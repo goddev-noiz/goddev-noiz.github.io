@@ -4,144 +4,232 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>kenji</title>
-<meta name="claude:search" content="Personal website of kenji, director of noiz.bio, owner of the Luvless bot, editor and coder. Dark, clean portfolio with a Discord-style profile card, project cards for NOIZ and Luvless, and a list of links to TikTok and Discord servers. Also known as a link-in-bio or about-me page.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Personal website of kenji (n.gott): director of noiz.bio, owner and developer of the Luvless Discord bot, VFX artist and editor, former tier 3 Valorant pro. Black, white and red design with big condensed type, scroll animations, a Discord profile card, a noiz.bio profile preview and a contact button.">
 <style>
-:root{color-scheme:dark;--bg:#0b0b0f;--panel:#141419;--card:#1b1b22;--line:#26262f;--ink:#ededf2;--mut:#9a9aa8;--acc:#7c8cff}
+@font-face{font-family:Anton;src:url(fonts/anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:SG;src:url(fonts/sg-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:SG;src:url(fonts/sg-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:SG;src:url(fonts/sg-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:dark;--bk:#0a0a0a;--bk2:#111;--ln:#242424;--w:#f3f3f3;--g:#8d8d8d;--r:#e10600}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bk);color:var(--w);font:17px/1.6 SG,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-h2{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 10px;font-weight:800;letter-spacing:-.02em}
-.lead{color:var(--mut);margin:0 0 32px;max-width:36em}
-:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+.d{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.9;letter-spacing:.01em}
+.red{color:var(--r)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;font-weight:700;text-decoration:none;border:2px solid var(--w);transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn.r{background:var(--r);border-color:var(--r);color:#fff}
+.btn.o:hover{background:var(--w);color:var(--bk)}
+:focus-visible{outline:3px solid var(--r);outline-offset:3px}
+.rv{opacity:0;transform:translateY(60px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
 <style>
-nav{position:sticky;top:0;z-index:5;background:rgba(11,11,15,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:20px;height:62px}
-nav b{font-size:20px;font-weight:800}
-nav .l{margin-left:auto;display:flex;gap:22px}
-nav .l a{text-decoration:none;color:var(--mut);font-weight:700;font-size:15px;padding:10px 0}
-nav .l a:hover{color:var(--ink)}
+nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s}nav.sc{background:rgba(10,10,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+nav .wrap{display:flex;align-items:center;gap:26px;height:72px}
+nav .lg{font-family:Anton;font-size:26px;text-decoration:none;letter-spacing:.04em}
+nav .l{margin-left:auto;display:flex;gap:24px}
+nav .l a{text-decoration:none;font-weight:700;font-size:15px}
+@media(max-width:700px){nav .l a.h{display:none}}
 </style>
-<nav><div class="wrap"><b>kenji</b><div class="l"><a href="#projects">projects</a><a href="#links">links</a><a href="luvless/">luvless</a></div></div></nav>
+<nav><div class="wrap"><a class="lg" href="#top">KENJI</a><div class="l"><a class="h" href="#work">work</a><a class="h" href="#valorant">valorant</a><a class="h" href="#noiz">noiz</a><a href="luvless/">luvless</a><a href="#contact">contact</a></div></div></nav>
 
 <style>
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:56px;align-items:center;padding-top:72px;padding-bottom:88px}
-.hero h1{font-size:clamp(64px,10vw,120px);line-height:.95;margin:0 0 18px;font-weight:800;letter-spacing:-.04em}
-.hero h1 span{color:var(--acc)}
-.hero p{font-size:19px;color:var(--mut);margin:0 0 30px;max-width:28em}
-.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:12px;font-weight:800;text-decoration:none}
-.btn.a{background:var(--acc);color:#0b0b0f}.btn.g{border:1px solid var(--line);margin-left:10px}
-/* discord profile */
-.pf{background:#232428;border-radius:16px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6);font-size:14px;color:#dbdee1}
-.bn{height:120px;background:linear-gradient(120deg,#2a2f6e,#7c8cff 60%,#b6c0ff)}
-.pb{padding:0 16px 16px;position:relative}
-.avw{position:absolute;top:-52px;left:14px;width:96px;height:96px;border-radius:50%;background:#232428;padding:6px}
-.av{width:100%;height:100%;border-radius:50%;background:#0b0b0f;display:grid;place-items:center;font-size:40px;font-weight:800;color:var(--acc)}
-.st{position:absolute;right:2px;bottom:4px;width:26px;height:26px;border-radius:50%;background:#23a55a;border:6px solid #232428}
-.bdg{display:flex;justify-content:flex-end;gap:6px;padding-top:12px;min-height:46px}
-.bdg span{background:#111214;border-radius:8px;padding:4px 8px;font-size:12px;font-weight:700;color:#b5bac1}
-.ib{background:#111214;border-radius:10px;padding:14px;margin-top:14px}
-.dn{font-size:22px;font-weight:800;color:#fff;line-height:1.2}
-.un{color:#b5bac1;margin-bottom:10px}
-.ib hr{border:0;border-top:1px solid #2e2f34;margin:12px 0}
-.ih{font-weight:800;color:#fff;font-size:13px;margin-bottom:6px}
-.roles{display:flex;flex-wrap:wrap;gap:6px}
-.roles span{display:inline-flex;align-items:center;gap:6px;background:#232428;border-radius:6px;padding:3px 8px;font-size:12px;font-weight:600}
-.roles i{width:10px;height:10px;border-radius:50%}
-.cx a{display:flex;align-items:center;gap:10px;text-decoration:none;padding:7px 8px;border-radius:8px;border:1px solid #2e2f34;margin-top:6px;color:#fff;font-weight:600}
-.cx a:hover{background:#1e1f22}
-.cx small{margin-left:auto;color:#949ba4;font-weight:500}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:44px;gap:40px}}
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:110px 0 70px}
+.hero::before{content:"";position:absolute;right:-10vw;top:-20vh;width:70vw;height:140vh;background:var(--r);transform:rotate(14deg);opacity:.92;z-index:0}
+.hero::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");pointer-events:none;z-index:1}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:center;width:100%}
+.hero h1{font-size:clamp(110px,19vw,270px);margin:0 0 10px;position:relative}
+.hero h1 span{position:absolute;left:6px;top:6px;color:transparent;-webkit-text-stroke:2px var(--r);z-index:-1}
+.roles{font-family:Anton;font-size:clamp(24px,3vw,38px);text-transform:uppercase;height:1.2em;overflow:hidden;margin-bottom:18px}
+.roles div{animation:roll 12s infinite}
+.roles p{margin:0;height:1.2em;line-height:1.2em}
+@keyframes roll{0%,18%{transform:translateY(0)}20%,38%{transform:translateY(-1.2em)}40%,58%{transform:translateY(-2.4em)}60%,78%{transform:translateY(-3.6em)}80%,98%{transform:translateY(-4.8em)}100%{transform:translateY(-6em)}}
+.hero .sub{color:#cfcfcf;max-width:30em;margin:0 0 30px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+/* discord card */
+.dc{width:100%;max-width:400px;justify-self:end;background:#111214;border-radius:14px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.7),0 0 0 1px #2a2a2e;font-family:SG;animation:bob 6s ease-in-out infinite;color:#dbdee1}
+@keyframes bob{50%{transform:translateY(-14px) rotate(-1deg)}}
+.dc .bn{height:140px;background:#000 url(img/banner.jpg) center/cover}
+.dc .bd{position:relative;padding:0 18px 18px}
+.dc .av{position:absolute;top:-62px;left:14px;width:124px;height:124px;border-radius:50%;border:7px solid #111214;background:#000 url(img/avatar.jpg) center/cover}
+.dc .dnd{position:absolute;left:104px;top:28px;width:30px;height:30px;border-radius:50%;background:#111214;display:grid;place-items:center}
+.dc .dnd i{width:20px;height:20px;border-radius:50%;background:#f23f43;position:relative}
+.dc .dnd i::after{content:"";position:absolute;left:4px;right:4px;top:8px;height:4px;border-radius:2px;background:#111214}
+.dc .st{margin-left:140px;margin-top:10px;display:inline-block;background:#2b2d31;border-radius:12px;padding:7px 12px;font-size:14px;color:#fff}
+.dc .nm{margin-top:24px;font-size:24px;font-weight:700;color:#fff;line-height:1.2}
+.dc .un{display:flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap;margin-top:4px}
+.dc .tg{background:#2b2d31;border-radius:6px;padding:1px 7px;font-weight:700;font-size:12px;color:#fff}
+.dc .msg{margin-top:16px;display:flex;justify-content:center;align-items:center;min-height:44px;border-radius:8px;background:#5865f2;color:#fff;text-decoration:none;font-weight:700}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.dc{justify-self:start}.hero::before{width:120vw;right:-60vw}}
 </style>
-<header class="hero"><div class="wrap">
+<header class="hero" id="top"><div class="wrap">
   <div>
-    <h1>hi, i'm <span>kenji</span>.</h1>
-    <p>Director of noiz.bio, owner of the Luvless bot, editor and coder. I build Discord bots, run communities and cut videos.</p>
-    <a class="btn a" href="#projects">see my projects</a><a class="btn g" href="#links">links</a>
+    <h1 class="d">Kenji<span aria-hidden="true">Kenji</span></h1>
+    <div class="roles"><div><p>VFX artist &amp; editor</p><p class="red">director · noiz.bio</p><p>owner · luvless</p><p class="red">developer</p><p>ex T3 valorant pro</p><p>VFX artist &amp; editor</p></div></div>
+    <p class="sub">Director at noiz.bio, owner and developer of the Luvless bot, VFX artist and editor. Former tier 3 Valorant pro for Team Beneath Reality.</p>
+    <div class="cta"><a class="btn r" href="#contact">contact me</a><a class="btn o" href="#work">see my work</a></div>
   </div>
-  <div class="pf" aria-label="Discord-style profile card">
+  <div class="dc rv" aria-label="My Discord profile">
     <div class="bn"></div>
-    <div class="pb">
-      <div class="avw"><div class="av">K</div><div class="st"></div></div>
-      <div class="bdg"><span>noiz.bio</span><span>luvless</span></div>
-      <div class="ib">
-        <div class="dn">kenji</div>
-        <div class="un">director · owner · editor · coder</div>
-        <hr>
-        <div class="ih">About me</div>
-        <div>building noiz.bio and the Luvless bot. if it's on discord, i probably coded it, edited it or run it.</div>
-        <hr>
-        <div class="ih">Roles</div>
-        <div class="roles" id="roles"></div>
-        <hr>
-        <div class="ih">Connections</div>
-        <div class="cx" id="cx"></div>
-      </div>
+    <div class="bd">
+      <div class="av"></div>
+      <div class="st">/luvless</div>
+      <div class="nm">n.gott</div>
+      <div class="un">n.gott <span class="tg">♡ luv</span></div>
+      <a class="msg" id="dm1" href="#contact">Message</a>
     </div>
   </div>
 </div></header>
 
 <style>
-#projects{padding:84px 0;border-top:1px solid var(--line);background:var(--panel)}
-.pj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
-.pc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column}
-.pc .role{color:var(--acc);font-weight:800;font-size:14px}
-.pc h3{font-size:30px;margin:4px 0 8px;letter-spacing:-.02em}
-.pc p{color:var(--mut);margin:0 0 20px}
-.pc .ls{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
-.pc .ls a{text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:700;font-size:14px}
-.pc .ls a:hover{border-color:var(--acc)}
+.mq{background:var(--w);color:var(--bk);overflow:hidden;white-space:nowrap;border-block:2px solid var(--bk);transform:rotate(-1.5deg);margin:-20px -20px 0;position:relative;z-index:3}
+.mq div{display:inline-block;font-family:Anton;font-size:40px;padding:12px 0;animation:mq 30s linear infinite}
+.mq b{color:var(--r);font-weight:400;margin:0 22px}
+@keyframes mq{to{transform:translateX(-50%)}}
 </style>
-<section id="projects"><div class="wrap">
-  <h2>projects</h2>
-  <p class="lead">What I'm working on right now.</p>
-  <div class="pj">
-    <div class="pc"><span class="role">director</span><h3>noiz.bio</h3><p>Bio link pages for your socials, with a Discord community behind it.</p>
-      <div class="ls"><a href="https://noiz.bio">noiz.bio</a><a href="https://discord.gg/noiz">discord.gg/noiz</a></div></div>
-    <div class="pc"><span class="role">owner &amp; developer</span><h3>Luvless</h3><p>An SFW Discord server with its own self-coded bot: a luv game with families, animals and a daily boss, plus levels and moderation.</p>
-      <div class="ls"><a href="luvless/">bot page</a><a href="https://discord.gg/luvless">discord.gg/luvless</a><a href="luvless/terms.html">Terms</a><a href="luvless/privacy.html">Privacy</a></div></div>
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<style>
+.stats{padding:110px 0 40px}
+.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.st1{padding:28px 24px;border-left:2px solid var(--ln)}
+.st1:first-child{border-left-color:var(--r)}
+.st1 .n{font-family:Anton;font-size:clamp(56px,6vw,84px);line-height:1}
+.st1 .n em{font-style:normal;color:var(--r)}
+.st1 p{margin:6px 0 0;color:var(--g);font-weight:500}
+</style>
+<section class="stats"><div class="wrap" id="stats"></div></section>
+
+<style>
+#work{padding:90px 0}
+.h2{font-size:clamp(64px,10vw,150px);margin:0 0 40px}
+.h2 .o{color:transparent;-webkit-text-stroke:2px var(--w)}
+.wk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.wc{position:relative;border:2px solid var(--ln);padding:30px 26px 26px;min-height:380px;display:flex;flex-direction:column;background:var(--bk2);transition:border-color .3s,transform .3s;overflow:hidden}
+.wc:hover{border-color:var(--r);transform:translateY(-6px)}
+.wc .no{font-family:Anton;font-size:120px;line-height:.8;color:#1c1c1c;position:absolute;right:16px;top:14px}
+.wc .rl{color:var(--r);font-weight:700}
+.wc h3{font-family:Anton;font-weight:400;text-transform:uppercase;font-size:52px;line-height:1;margin:8px 0 14px;position:relative}
+.wc p{color:#bdbdbd;margin:0 0 22px;position:relative}
+.wc .ls{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+.wc .ls a{border:1px solid #3a3a3a;padding:9px 14px;font-weight:700;font-size:14px;text-decoration:none}
+.wc .ls a:hover{background:var(--w);color:var(--bk)}
+.wc:nth-child(2){transition-delay:.1s}.wc:nth-child(3){transition-delay:.2s}
+@media(max-width:900px){.wk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="work"><div class="wrap">
+  <h2 class="d h2 rv">What I <span class="o">do</span></h2>
+  <div class="wk">
+    <div class="wc rv"><span class="no">01</span><span class="rl">director</span><h3>noiz.bio</h3><p>Bio link pages for your socials, used by more than 20,000 people, with a Discord community of over 3,000 members.</p><div class="ls"><a href="https://noiz.bio">noiz.bio</a><a href="https://discord.gg/noiz">discord.gg/noiz</a></div></div>
+    <div class="wc rv"><span class="no">02</span><span class="rl">owner &amp; developer</span><h3>Luvless</h3><p>My Discord server and the bot I code for it: a full luv game with families, animals and a daily boss, plus levels, tickets and moderation.</p><div class="ls"><a href="luvless/">the bot</a><a href="https://discord.gg/luvless">discord.gg/luvless</a></div></div>
+    <div class="wc rv"><span class="no">03</span><span class="rl">VFX artist &amp; editor</span><h3>VFX &amp; edits</h3><p>Short-form edits, motion graphics and VFX for TikTok, gaming content and promos.</p><div class="ls"><a href="https://www.tiktok.com/@.maruvlr">@.maruvlr</a><a href="https://www.tiktok.com/@luvless.gg">@luvless.gg</a></div></div>
   </div>
 </div></section>
 
 <style>
-#links{padding:84px 0;border-top:1px solid var(--line)}
-.lk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
-.lk a{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;text-decoration:none;font-weight:700}
-.lk a:hover{border-color:var(--acc)}
-.lk small{display:block;color:var(--mut);font-weight:500;font-size:13px}
-.lk .ar{margin-left:auto;color:var(--mut)}
-footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px}
-footer .r{margin-left:auto}
+#valorant{background:var(--r);color:#fff;padding:110px 0;position:relative;overflow:hidden}
+#valorant::before{content:"VALORANT";position:absolute;left:-2vw;bottom:-4vw;font-family:Anton;font-size:28vw;line-height:.8;color:rgba(0,0,0,.14);white-space:nowrap}
+#valorant .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end}
+#valorant h2{font-size:clamp(70px,11vw,170px);margin:0}
+#valorant h2 span{color:var(--bk)}
+.vl{display:grid;gap:2px;background:rgba(0,0,0,.35)}
+.vl div{background:var(--r);padding:18px 4px;display:flex;justify-content:space-between;gap:16px;border-bottom:2px solid rgba(0,0,0,.35)}
+.vl b{font-family:Anton;font-weight:400;font-size:30px;text-transform:uppercase;line-height:1.1}
+.vl small{font-size:15px;opacity:.85;align-self:center;text-align:right}
+@media(max-width:900px){#valorant .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="links"><div class="wrap">
-  <h2>links</h2>
-  <p class="lead">Find me everywhere else.</p>
-  <div class="lk" id="lk"></div>
+<section id="valorant"><div class="wrap">
+  <h2 class="d rv">Ex tier 3<br><span>pro.</span></h2>
+  <div class="vl rv">
+    <div><b>Team Beneath Reality</b><small>former pro<br>tier 3</small></div>
+    <div><b>Wave Esports</b><small>scouted by</small></div>
+    <div><b>Valorant</b><small>competitive</small></div>
+  </div>
 </div></section>
-<footer><div class="wrap"><span>© 2026 kenji</span><span class="r">contact: goddev@gmx.net</span></div></footer>
+
+<style>
+#noiz{padding:120px 0}
+#noiz .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:60px;align-items:center}
+#noiz p{color:#bdbdbd;max-width:30em}
+.ph{position:relative;width:100%;max-width:360px;aspect-ratio:9/18;border-radius:44px;border:10px solid #1d1d1d;box-shadow:0 0 0 2px #333,0 50px 120px rgba(225,6,0,.25);overflow:hidden;background:#000;justify-self:center;text-decoration:none;display:block}
+.ph video,.ph .vf{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1) brightness(.55)}
+.ph .vf{background:radial-gradient(60% 40% at 50% 30%,#3a3a3a,#000);animation:fl 4s ease-in-out infinite}
+@keyframes fl{50%{filter:brightness(.8)}}
+.ph .in1,.ph .in2{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.ph .in1{font-family:Georgia,serif;font-size:18px;color:#ddd;animation:a1 8s infinite}
+.ph .in2{animation:a2 8s infinite}
+@keyframes a1{0%,30%{opacity:1}36%,100%{opacity:0}}
+@keyframes a2{0%,34%{opacity:0;transform:translateY(16px)}42%,94%{opacity:1;transform:none}100%{opacity:0}}
+.ph .pav{width:110px;height:110px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.25)}
+.ph .pn{font-size:30px;font-weight:700;margin-top:14px;text-shadow:0 0 20px rgba(255,255,255,.4)}
+.ph .pb{display:flex;gap:8px;margin-top:12px}
+.ph .pb img{width:26px;height:26px;object-fit:contain}
+.ph .pu{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:13px;color:#aaa}
+.ph .live{position:absolute;top:18px;left:18px;background:var(--r);color:#fff;font-weight:700;font-size:12px;padding:3px 9px;border-radius:999px}
+@media(max-width:900px){#noiz .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="noiz"><div class="wrap">
+  <div class="rv">
+    <h2 class="d h2" style="margin-bottom:20px">My <span class="red">noiz</span></h2>
+    <p>This is my own page on noiz.bio. adore.wtf is a vanity link for noiz, so adore.wtf/gott and noiz.bio/gott lead to the same profile.</p>
+    <a class="btn r" href="https://adore.wtf/gott">open adore.wtf/gott</a>
+  </div>
+  <a class="ph rv" href="https://adore.wtf/gott" aria-label="Preview of my noiz profile">
+    <video id="nv" muted loop playsinline autoplay preload="metadata"></video><div class="vf" id="vf"></div>
+    <span class="live">● live</span>
+    <div class="in1">i am justice</div>
+    <div class="in2"><img class="pav" id="nav" alt=""><div class="pn">all mighty</div><div class="pb" id="pb"></div></div>
+    <div class="pu">adore.wtf/gott</div>
+  </a>
+</div></section>
+
+<style>
+#contact{border-top:2px solid var(--ln);padding:130px 0 110px;text-align:center;position:relative;overflow:hidden}
+#contact h2{font-size:clamp(80px,15vw,230px);margin:0}
+#contact h2 span{color:var(--r)}
+#contact p{color:var(--g);margin:10px 0 34px}
+#contact .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{border-top:1px solid var(--ln);padding:24px 0;color:var(--g);font-size:14px}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap}
+footer .r2{margin-left:auto;display:flex;gap:18px}
+</style>
+<section id="contact"><div class="wrap">
+  <h2 class="d rv">Let's <span>talk.</span></h2>
+  <p class="rv">Fastest way: add me or DM me on Discord.</p>
+  <div class="cta rv"><a class="btn r" id="dm2" href="#">add n.gott on Discord</a><a class="btn o" href="mailto:goddev@gmx.net">goddev@gmx.net</a></div>
+</div></section>
+<footer><div class="wrap"><span>© 2026 kenji</span><span class="r2"><a href="luvless/">Luvless bot</a><a href="luvless/terms.html">Terms</a><a href="luvless/privacy.html">Privacy</a></span></div></footer>
 
 <script>
 {
-const links=[
- ['TikTok','@luvless.gg','https://www.tiktok.com/@luvless.gg'],
- ['TikTok','@.maruvlr','https://www.tiktok.com/@.maruvlr'],
- ['adore.wtf','adore.wtf/gott','https://adore.wtf/gott'],
- ['noiz.bio','bio link pages','https://noiz.bio'],
- ['Discord','NOIZ server','https://discord.gg/noiz'],
- ['Discord','Luvless server','https://discord.gg/luvless']];
-const roles=[['director','#7c8cff'],['owner','#ff8fd1'],['editor','#ffd166'],['coder','#4ade80']];
-document.getElementById('lk').innerHTML=links.map(([a,b,u])=>`<a href="${u}"><span>${a}<small>${b}</small></span><span class="ar">↗</span></a>`).join('');
-document.getElementById('cx').innerHTML=links.slice(0,3).map(([a,b,u])=>`<a href="${u}">${a}<small>${b}</small></a>`).join('');
-document.getElementById('roles').innerHTML=roles.map(([r,c])=>`<span><i style="background:${c}"></i>${r}</span>`).join('');
+const DISCORD_ID='1540486094452166718';               // your Discord user ID
+const R2='https://r2.noiz.bio/';
+const NOIZ={av:R2+'avatar/7face95f-2319-4e3a-af42-13104bb0ae24/1793841690701/1280.webp',
+ video:R2+'video/7face95f-2319-4e3a-af42-13104bb0ae24/1797554096693423796051125553916170839279081/original.mp4',
+ badges:['1796271705548081497612123323340083542599579','1796171812703018603785741901099582619034203','1796271834222301380616439880488203153460607'].map(b=>R2+'custom_badge_icon/7face95f-2319-4e3a-af42-13104bb0ae24/'+b+'/original.webp')};
+const dm=DISCORD_ID?'https://discord.com/users/'+DISCORD_ID:'#contact';
+document.getElementById('dm1').href=dm;document.getElementById('dm2').href=DISCORD_ID?dm:'#contact';
+const words=['VFX','EDITING','DISCORD BOTS','NOIZ.BIO','LUVLESS','COMMUNITY','VALORANT'];
+const m=words.map(w=>w+'<b>✕</b>').join('');document.getElementById('mq').innerHTML=m+m+m+m;
+const stats=[[20,'k+','noiz.bio users'],[3,'k+','NOIZ Discord members'],[148,'','boosts on Luvless'],[87,'','commands in my bot']];
+document.getElementById('stats').innerHTML=stats.map(([n,s,l])=>`<div class="st1 rv"><div class="n"><span data-n="${n}">0</span><em>${s}</em></div><p>${l}</p></div>`).join('');
+const nav=document.getElementById('nav');nav.src=NOIZ.av;nav.onerror=()=>{nav.src='img/noiz-av.jpg'};
+document.getElementById('pb').innerHTML=NOIZ.badges.map(b=>`<img src="${b}" alt="" onerror="this.remove()">`).join('');
+const v=document.getElementById('nv');v.src=NOIZ.video;v.oncanplay=()=>{document.getElementById('vf').style.display='none'};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+ e.target.querySelectorAll('[data-n]').forEach(c=>{const to=+c.dataset.n,t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1400);c.textContent=Math.round(to*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const fl=[...document.querySelectorAll('.h2,.wc .no,#valorant h2')];
+const sc=()=>{const y=innerHeight;fl.forEach((e,i)=>{const r=e.getBoundingClientRect();const k=(r.top+r.height/2-y/2)/y;e.style.translate=`0 ${(-k*(i%2?30:50)).toFixed(1)}px`})};
+const nv=document.querySelector('nav');addEventListener('scroll',()=>nv.classList.toggle('sc',scrollY>40),{passive:true});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){addEventListener('scroll',sc,{passive:true});sc()}
 }
 </script>
 </body>

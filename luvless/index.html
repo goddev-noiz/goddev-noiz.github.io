@@ -4,144 +4,157 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luvless Bot</title>
-<meta name="claude:search" content="Website for the Luvless Discord bot, a self-coded bot with a luv game for marrying, adopting, collecting animals, battling and a daily boss, plus levels, moderation and fun commands. Dark night-purple poster style with a chrome script logo, a sample Discord message and feature sections. Links to the server, Terms of Service and Privacy Policy.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Pacifico&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Website for the Luvless Discord bot in a dark goth emo style: black, blood red and bone white with blackletter type. Shows what the bot does and a searchable list of every command, from the luv game (marry, adopt, hunt, battle, boss, slots) to levels, fun, moderation and admin tools. Links to add the bot, join the server, Terms and Privacy.">
 <style>
-:root{color-scheme:dark;--bg:#0d0a24;--deep:#150f38;--card:#211853;--line:rgba(210,185,255,.2);--ink:#efe9ff;--mut:#b6abdc;--pink:#ffb3e6;--lav:#cdb8f5}
+@font-face{font-family:Frak;src:url(../fonts/fraktur.woff2) format("woff2");font-display:swap}
+@font-face{font-family:SG;src:url(../fonts/sg-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:SG;src:url(../fonts/sg-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:SG;src:url(../fonts/sg-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:dark;--bk:#070607;--bk2:#0f0c0d;--ln:#2a1d20;--bone:#e9e1d8;--mut:#9b8f88;--blood:#a4161a;--hot:#e5383b}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:var(--pink)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-.chrome{background:linear-gradient(180deg,#fff 0%,#f4eaff 24%,#cdb8f5 46%,#5a4592 52%,#e9c8ff 64%,#ffe2f3 84%,#fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #8f78cf) drop-shadow(0 3px 0 #2c2156) drop-shadow(0 0 22px rgba(255,150,225,.45))}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;font-weight:800;text-decoration:none;font-size:17px}
-.btn.main{background:linear-gradient(135deg,#7b6cff,#c58cff 55%,#ff9fd8);color:#fff;box-shadow:0 0 40px rgba(200,140,255,.45)}
-.btn.ghost{border:2px solid var(--line);color:var(--ink)}
-.btn:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bk);color:var(--bone);font:16px/1.6 SG,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.12;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.fk{font-family:Frak,"Old English Text MT",serif;font-weight:400}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;font-weight:700;text-decoration:none;border:1px solid var(--bone);letter-spacing:.02em;transition:transform .2s,background .2s,color .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn.b{background:var(--blood);border-color:var(--blood);color:#fff;box-shadow:0 0 30px rgba(164,22,26,.45)}
+.btn.o:hover{background:var(--bone);color:var(--bk)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+.rv{opacity:0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.thorn{height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='22'%3E%3Cpath d='M0 11H60M14 11l6-7M20 11l-6 7M44 11l-6-7M38 11l6 7' stroke='%23a4161a' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") repeat-x center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
 <style>
-nav{position:sticky;top:0;z-index:5;background:rgba(13,10,36,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
-nav .logo{font-family:Pacifico;font-size:28px;text-decoration:none}
-nav .links{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
-nav .links a{color:var(--mut);text-decoration:none;font-weight:700;font-size:15px}
-nav .links a:hover{color:var(--ink)}
-@media(max-width:620px){nav .links a.h{display:none}}
+nav{position:sticky;top:0;z-index:20;background:rgba(7,6,7,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:66px}
+nav .bk{color:var(--mut);text-decoration:none;font-weight:700;font-size:14px}
+nav .lg{font-family:Frak;font-size:32px;text-decoration:none;color:var(--bone)}
+nav .l{margin-left:auto;display:flex;gap:20px}
+nav .l a{text-decoration:none;color:var(--mut);font-weight:700;font-size:14px}
+nav .l a:hover{color:var(--bone)}
+@media(max-width:640px){nav .l a.h{display:none}}
 </style>
-<nav><div class="wrap"><a href="../" style="color:var(--mut);text-decoration:none;font-weight:700;font-size:15px">← kenji</a><a class="logo chrome" href="#">Luvless</a><div class="links"><a class="h" href="#game">luv game</a><a class="h" href="#features">features</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div></div></nav>
+<nav><div class="wrap"><a class="bk" href="../">← kenji</a><a class="lg" href="#">Luvless</a><div class="l"><a class="h" href="#about">about</a><a class="h" href="#commands">commands</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div></div></nav>
 
 <style>
-.hero{position:relative;background:radial-gradient(90% 80% at 70% 30%,#33206b 0%,#1a1245 45%,var(--bg) 100%);overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:70px;padding-bottom:90px;position:relative}
-.stars{position:absolute;inset:0;pointer-events:none}
-.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 8px #e8d6ff;animation:tw 3s ease-in-out infinite}
-@keyframes tw{50%{opacity:.25}}
-.moon{position:absolute;right:6%;top:40px;width:90px;height:90px;border-radius:50%;box-shadow:-18px 10px 0 0 #ffe7a8;filter:drop-shadow(0 0 30px rgba(255,230,170,.5));transform:rotate(-20deg)}
-.hero h1{margin:0;font-family:Pacifico;font-weight:400;font-size:clamp(72px,12vw,150px);line-height:1.15;padding:0 6px}
-.hero .tag{font-family:Unbounded;font-weight:900;font-size:clamp(22px,3vw,34px);line-height:1.15;margin:10px 0 16px}
-.hero p{color:var(--mut);font-size:18px;max-width:34em;margin:0 0 28px}
-.cta{display:flex;gap:14px;flex-wrap:wrap}
-.disc{background:#2b2d31;border-radius:18px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06);font-size:15px;color:#dbdee1}
-.dm{display:flex;gap:14px;margin-bottom:16px}
-.av{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;color:#2a1a55}
-.who{font-weight:700;color:#fff}.who small{color:#949ba4;font-weight:500;margin-left:6px;font-size:12px}
-.bot{display:inline-block;background:#5865f2;color:#fff;font-size:11px;font-weight:800;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:2px}
-.emb{margin-top:8px;border-left:4px solid #ff9fd8;background:#232428;border-radius:6px;padding:14px 16px}
-.emb b{color:#fff;display:block;margin-bottom:6px;font-size:16px}
-.ring{display:flex;align-items:center;gap:12px;margin:12px 0 4px}
-.ring span:not(.chip){flex:1;height:2px;background:linear-gradient(90deg,#ffb3e6,#b9a2ff)}
-.chip{padding:5px 10px;border-radius:999px;background:#383a40;color:#fff;font-weight:700;font-size:13px}
-.btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.btns span{background:#4e5058;color:#fff;border-radius:6px;padding:7px 14px;font-weight:600;font-size:14px}
-.btns span.g{background:#248046}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:44px}}
+.hero{position:relative;min-height:calc(100vh - 66px);display:flex;align-items:center;text-align:center;overflow:hidden;background:radial-gradient(60% 55% at 50% 45%,#2a0a0d 0%,#120709 45%,var(--bk) 80%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero h1{font-size:clamp(110px,20vw,280px);line-height:.95;margin:0;color:var(--bone);text-shadow:0 0 2px #fff,0 0 40px rgba(229,56,59,.55),0 0 120px rgba(164,22,26,.6);animation:flick 7s infinite}
+@keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.4}94%{opacity:1}96%{opacity:.6}}
+.hero .tl{font-size:clamp(18px,2.4vw,24px);color:var(--mut);margin:8px 0 34px;letter-spacing:.3em;text-transform:lowercase}
+.hero .tl b{color:var(--hot);font-weight:500}
+.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.drip{position:absolute;inset:0;pointer-events:none;z-index:1}
+.drip i{position:absolute;top:0;width:2px;background:linear-gradient(var(--blood),transparent);animation:dr 6s ease-in infinite;opacity:.7}
+@keyframes dr{0%{height:0}60%{height:var(--h)}100%{height:var(--h);opacity:0}}
+.cross{position:absolute;font-family:Frak;color:#2a1013;font-size:220px;z-index:1;animation:fz 9s ease-in-out infinite}
+@keyframes fz{50%{transform:translateY(-20px)}}
 </style>
-<header class="hero">
-  <div class="stars" id="stars"></div><div class="moon"></div>
-  <div class="wrap">
-    <div>
-      <h1 class="chrome">Luvless</h1>
-      <div class="tag">get married. adopt kids.<br>build a zoo. beat the boss.</div>
-      <p>The self-coded bot behind the Luvless Discord server: a full luv game with families, animals and a daily boss, plus levels, birthdays, giveaways and moderation that just works.</p>
-      <div class="cta"><a class="btn main" href="https://discord.gg/luvless">Join Luvless</a><a class="btn ghost" href="#game">See the luv game</a></div>
-    </div>
-    <div class="disc" aria-label="Example of the bot in a Discord chat">
-      <div class="dm"><div class="av" style="background:linear-gradient(135deg,#ffd1ef,#b9a2ff)">Y</div><div><div class="who">you <small>Today at 21:14</small></div>luv marry @lunaa</div></div>
-      <div class="dm"><div class="av" style="background:#ff9fd8">L</div><div style="flex:1"><div class="who">Luvless<span class="bot">APP</span> <small>Today at 21:14</small></div>
-        <div class="emb"><b>💍 a proposal!</b>@lunaa, you got a proposal from @you. Do you accept?
-          <div class="ring"><span class="chip">you</span><span></span><span class="chip">lunaa</span></div>
-          <div class="btns"><span class="g">Accept</span><span>Decline</span></div>
-        </div></div></div>
-      <div style="color:#949ba4;font-size:12px">Sample message</div>
-    </div>
-  </div>
-</header>
+<header class="hero"><div class="drip" id="drip"></div><div class="cross" style="left:6%;top:18%">†</div><div class="cross" style="right:7%;bottom:12%;animation-delay:-4s">†</div>
+<div class="wrap">
+  <h1 class="fk">Luvless</h1>
+  <p class="tl">no love. <b>just luvs.</b></p>
+  <div class="cta"><a class="btn b" id="add" href="https://discord.gg/luvless">add to your server</a><a class="btn o" href="https://discord.gg/luvless">join luvless</a></div>
+</div></header>
+<div class="thorn"></div>
 
 <style>
-.band{padding:80px 0;border-top:1px solid var(--line)}
-.band.alt{background:var(--deep)}
-.band h2{font-family:Unbounded;font-weight:900;font-size:clamp(30px,4.4vw,48px);line-height:1.08;margin:0 0 14px}
-.band .lead{color:var(--mut);font-size:18px;max-width:40em;margin:0 0 40px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
-.f{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
-.f h3{margin:0 0 6px;font-size:20px}
-.f p{margin:0 0 12px;color:var(--mut)}
-.f code{display:inline-block;margin:3px 4px 0 0;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:13px;color:var(--lav)}
+#about{padding:110px 0}
+#about h2,#commands h2{font-size:clamp(54px,8vw,96px);line-height:1;margin:0 0 14px}
+.lead{color:var(--mut);max-width:38em;margin:0 0 44px;font-size:18px}
+.fs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:6px}
+.fc{background:var(--bk2);border:1px solid var(--ln);padding:30px 26px;transition:background .3s}
+.fc:hover{background:#170d0f}
+.fc .ic{font-family:Frak;font-size:46px;color:var(--hot);line-height:1}
+.fc h3{margin:10px 0 6px;font-size:21px}
+.fc p{margin:0;color:var(--mut)}
 </style>
-<section class="band alt" id="game"><div class="wrap">
-  <h2>the luv game</h2>
-  <p class="lead">Earn luvs every day, collect animals, start a family and team up against the daily boss. Every command starts with <strong>luv</strong>.</p>
-  <div class="grid" id="game-grid"></div>
-  <p style="color:var(--mut);font-size:14px;margin:26px 0 0">Luvs and items are play money and have no real value.</p>
+<section id="about"><div class="wrap">
+  <h2 class="fk rv">what it does</h2>
+  <p class="lead rv">One bot for the whole server: a full game, levels, birthdays, tickets, giveaways and moderation. Slash commands, or the short prefix <b>,</b> like <b>,rank</b>.</p>
+  <div class="fs" id="fs"></div>
 </div></section>
+<div class="thorn"></div>
 
-<section class="band" id="features"><div class="wrap">
-  <h2>everything else your server needs</h2>
-  <p class="lead">One bot instead of five. Slash commands work, and so does the short prefix: <strong>,rank</strong> or <strong>,tr hello</strong>.</p>
-  <div class="grid" id="feat-grid"></div>
+<style>
+#commands{padding:110px 0}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px;align-items:center}
+.tools input{flex:1 1 260px;min-height:50px;background:var(--bk2);border:1px solid var(--ln);color:var(--bone);font:16px SG,sans-serif;padding:0 16px}
+.tools input:focus{border-color:var(--hot);outline:none}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:30px}
+.tabs button{min-height:44px;padding:0 16px;background:transparent;border:1px solid var(--ln);color:var(--mut);font:700 14px SG,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--blood);border-color:var(--blood);color:#fff}
+.grp{margin-bottom:38px}
+.grp h3{font-family:Frak;font-weight:400;font-size:38px;margin:0 0 4px;color:var(--bone)}
+.grp .gs{color:var(--mut);font-size:14px;margin-bottom:12px}
+.cl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:6px}
+.cm{background:var(--bk2);border:1px solid var(--ln);padding:14px 16px;display:flex;gap:14px;align-items:baseline}
+.cm code{font:700 14px ui-monospace,Consolas,monospace;color:var(--hot);white-space:nowrap}
+.cm span{color:var(--mut);font-size:14px}
+.empty{color:var(--mut);padding:20px 0}
+</style>
+<section id="commands"><div class="wrap">
+  <h2 class="fk rv">every command</h2>
+  <p class="lead rv">All <span id="cnt"></span> commands. Everything with / also works with the prefix , (for example ,tr hello).</p>
+  <div class="tools"><input id="q" type="search" placeholder="search commands… e.g. marry, ban, slots" aria-label="Search commands"></div>
+  <div class="tabs" id="tabs"></div>
+  <div id="list"></div>
 </div></section>
 
 <style>
-.end{padding:90px 0;text-align:center;background:radial-gradient(70% 90% at 50% 100%,#3a2378 0%,var(--bg) 70%);border-top:1px solid var(--line)}
-.end .big{font-family:Pacifico;font-size:clamp(60px,10vw,110px);line-height:1.2;margin:0}
-.end p{color:var(--mut);font-size:18px;margin:6px 0 28px}
-footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:14px}
-footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
-footer .r{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+.end{padding:120px 0;text-align:center;border-top:1px solid var(--ln);background:radial-gradient(50% 80% at 50% 100%,#2a0a0d,var(--bk) 70%)}
+.end .big{font-size:clamp(70px,12vw,150px);line-height:1;margin:0 0 10px}
+.end p{color:var(--mut);margin:0 0 30px}
+footer{border-top:1px solid var(--ln);padding:24px 0;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap}
+footer .r{margin-left:auto;display:flex;gap:18px}
 </style>
 <section class="end"><div class="wrap">
-  <p class="big chrome">come say hi</p>
-  <p>SFW community · rep the luv tag</p>
-  <a class="btn main" href="https://discord.gg/luvless">discord.gg/luvless</a>
+  <p class="big fk rv">come in.</p>
+  <p class="rv">SFW · rep the luv tag</p>
+  <a class="btn b rv" href="https://discord.gg/luvless">discord.gg/luvless</a>
 </div></section>
-<footer><div class="wrap"><span>© 2026 Luvless · made by <a href="../">kenji</a> · contact: goddev@gmx.net</span><span class="r"><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></span></div></footer>
+<footer><div class="wrap"><span>© 2026 Luvless · made by <a href="../">kenji</a> · goddev@gmx.net</span><span class="r"><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></span></div></footer>
 
 <script>
 {
-const game=[
- ['Family','Propose, get married, adopt kids and grow your family tree.',['luv marry','luv adopt','luv tree']],
- ['Zoo','Hunt for 30 animals, build a team and battle your friends.',['luv hunt','luv zoo','luv battle']],
- ['Daily boss','The whole server fights one boss together. Everyone who hits it gets rewards.',['luv boss','luv quests']],
- ['Money','Claim luvs daily, flip coins, spin the slots and shop for charms.',['luv daily','luv slots','luv shop']],
- ['Pets','Feed and play with your pet, or trade animals with others.',['luv pet','luv sp','luv trade']],
- ['Profile','Show off your stats and climb the leaderboards.',['luv profile','luv top']]];
-const feat=[
- ['Levels','XP for chatting, ranks and message leaderboards.',['/rank','/leaderboard','/messages']],
- ['Quote images','Turn any message into an image for the quote channel.',[',quote']],
- ['Birthdays & AFK','Birthday wishes and AFK replies when someone pings you.',['/birthday set','/afk','/return']],
- ['Moderation','Warnings, timeouts, jail, bans and purge with clean logs.',['/warn','/timeout','/jail']],
- ['Server tools','Tickets, giveaways, polls, role panels, verification and join-to-create voice.',['/giveaway start','/rolepanel','/jointocreate on']],
- ['Fun','Ship, rate, roast, 8ball and more than a dozen others.',['/ship','/8ball','/roast']]];
-const card=([h,p,c])=>`<div class="f"><h3>${h}</h3><p>${p}</p>${c.map(x=>`<code>${x}</code>`).join('')}</div>`;
-document.getElementById('game-grid').innerHTML=game.map(card).join('');
-document.getElementById('feat-grid').innerHTML=feat.map(card).join('');
-let s='';for(let i=0;i<60;i++){const r=k=>{const x=Math.sin((i+1)*k)*43758.5453;return x-Math.floor(x)};s+=`<i style="left:${r(12.9)*100}%;top:${r(78.2)*100}%;animation-delay:${r(3.3)*3}s;opacity:${.4+r(9.1)*.6}"></i>`}
-document.getElementById('stars').innerHTML=s;
+const APP_ID='1582840837359018077'; // Application ID from the Discord Developer Portal
+if(APP_ID)document.getElementById('add').href='https://discord.com/oauth2/authorize?client_id='+APP_ID;
+const feats=[['♡','the luv game','Marry, adopt kids, hunt 30 animals, battle friends and grind luvs.'],['†','daily boss','The whole server fights one boss together every day.'],['✦','levels','XP for chatting, ranks and message leaderboards.'],['☾','birthdays & afk','Birthday wishes, and AFK replies when someone pings you.'],['✕','moderation','Warns, timeouts, jail, bans and purge, all logged.'],['⚘','server tools','Tickets, giveaways, polls, role panels, verification, join-to-create voice.']];
+document.getElementById('fs').innerHTML=feats.map(([i,h,p])=>`<div class="fc rv"><div class="ic">${i}</div><h3>${h}</h3><p>${p}</p></div>`).join('');
+const C=[
+['everyone','for everyone',[['/rank','your level and XP'],['/leaderboard','top members by XP'],['/messages','your message count'],['/topmessages','most active chatters'],['/afk','set yourself AFK with a reason'],['/return','end your AFK'],['/translate','translate a text'],['/birthday set','save your birthday'],['/birthday remove','remove your birthday'],['/birthday list','upcoming birthdays'],['/luv','open the luv game'],['/help','all commands'],[',quote','reply to a message to turn it into a quote image']]],
+['fun','fun',[['/8ball','ask the magic 8ball'],['/coinflip','heads or tails'],['/roll','roll a dice'],['/rps','rock paper scissors'],['/choose','let the bot pick'],['/rate','rate anything'],['/ship','ship two people'],['/iq','check someone\'s iq'],['/sus','how sus is someone'],['/vibecheck','vibe check'],['/skillissue','skill issue meter'],['/roast','roast someone'],['/compliment','compliment someone'],['/slap','slap someone'],['/hug','hug someone'],['/hack','"hack" someone'],['/fakeban','fake-ban someone'],['/joke','random joke'],['/mock','mOcK a message']]],
+['mod','moderators',[['/warn','warn a member'],['/warns','show a member\'s warnings'],['/unwarn','remove a warning'],['/timeout','time a member out'],['/untimeout','end a timeout'],['/kick','kick a member'],['/ban','ban a member'],['/unban','unban a user'],['/jail','jail a member'],['/unjail','release a member'],['/purge','delete many messages'],['/ticket add','add someone to a ticket'],['/ticket remove','remove someone from a ticket'],['/poll','start a poll']]],
+['admin','admins',[['/setup','set the bot up'],['/config','change settings'],['/announce','post an announcement'],['/post','post an embed'],['/editpost','edit an embed'],['/giveaway start','start a giveaway'],['/giveaway end','end a giveaway'],['/giveaway reroll','pick a new winner'],['/lock','lock a channel'],['/unlock','unlock a channel'],['/sticky on','pin a sticky message'],['/sticky off','remove the sticky message'],['/panel','ticket panel'],['/rolepanel','self-role panel'],['/verifypanel','verification panel'],['/partnerpanel','partner panel'],['/jointocreate on','enable join-to-create voice'],['/jointocreate off','disable join-to-create voice'],['/voicemod','manage voice channels']]],
+['luv','luv money',[['luv daily','claim your daily luvs'],['luv cash','your balance'],['luv give @user 100','send luvs'],['luv coinflip 100 h','bet on a coinflip'],['luv slots 100','spin the slots'],['luv shop','the shop'],['luv buy charm','buy an item']]],
+['luv','luv animals',[['luv hunt','hunt for animals'],['luv zoo','your zoo'],['luv sell all','sell animals'],['luv pray','pray for luck'],['luv team cat fox wolf','set your battle team'],['luv battle','battle a random team'],['luv battle @user','battle a friend'],['luv pet cat','pick a pet'],['luv pet feed','feed your pet'],['luv trade @user cat 100 for fox','trade animals']]],
+['luv','luv together',[['luv quests','your quests'],['luv boss','hit the daily boss'],['luv boss info','boss status'],['luv sp','server pet'],['luv sp feed','feed the server pet'],['luv sp play','play with the server pet']]],
+['luv','luv family',[['luv marry @user','propose'],['luv ring','your ring'],['luv marriage','your marriage'],['luv divorce','divorce'],['luv adopt @user','adopt someone'],['luv leave','leave your family'],['luv disown @user','disown a child'],['luv tree','your family tree']]],
+['luv','luv more',[['luv profile','your luv profile'],['luv top','richest players'],['luv top family','biggest families'],['luv help','luv game help']]]];
+const tabs=[['all','all'],['everyone','everyone'],['fun','fun'],['mod','moderation'],['admin','admin'],['luv','luv game']];
+let cur='all';
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('cnt').textContent=C.reduce((a,g)=>a+g[2].length,0);
+const T=document.getElementById('tabs');T.innerHTML=tabs.map(([k,l])=>`<button data-k="${k}" aria-pressed="${k==cur}">${l}</button>`).join('');
+T.onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;T.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));draw()};
+const q=document.getElementById('q');q.oninput=draw;
+function draw(){const s=q.value.trim().toLowerCase();let h='';
+ C.forEach(([k,name,cs])=>{if(cur!='all'&&cur!=k)return;const f=cs.filter(([c,d])=>!s||c.toLowerCase().includes(s)||d.toLowerCase().includes(s));if(!f.length)return;
+  h+=`<div class="grp"><h3>${name}</h3><div class="gs">${f.length} commands</div><div class="cl">${f.map(([c,d])=>`<div class="cm"><code>${esc(c)}</code><span>${esc(d)}</span></div>`).join('')}</div></div>`});
+ document.getElementById('list').innerHTML=h||'<p class="empty">No command found.</p>'}
+draw();
+let d='';for(let i=0;i<14;i++){const r=k=>{const x=Math.sin((i+1)*k)*9999;return x-Math.floor(x)};d+=`<i style="left:${r(3.1)*100}%;--h:${80+r(7.7)*260}px;animation-delay:${-r(5.3)*6}s"></i>`}
+document.getElementById('drip').innerHTML=d;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 }
 </script>
 </body>

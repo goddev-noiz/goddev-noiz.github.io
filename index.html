@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kenji</title>
+<meta name="claude:search" content="Personal website of kenji, director of noiz.bio, owner of the Luvless bot, editor and coder. Dark, clean portfolio with a Discord-style profile card, project cards for NOIZ and Luvless, and a list of links to TikTok and Discord servers. Also known as a link-in-bio or about-me page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0f;--panel:#141419;--card:#1b1b22;--line:#26262f;--ink:#ededf2;--mut:#9a9aa8;--acc:#7c8cff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 10px;font-weight:800;letter-spacing:-.02em}
+.lead{color:var(--mut);margin:0 0 32px;max-width:36em}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(11,11,15,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:62px}
+nav b{font-size:20px;font-weight:800}
+nav .l{margin-left:auto;display:flex;gap:22px}
+nav .l a{text-decoration:none;color:var(--mut);font-weight:700;font-size:15px;padding:10px 0}
+nav .l a:hover{color:var(--ink)}
+</style>
+<nav><div class="wrap"><b>kenji</b><div class="l"><a href="#projects">projects</a><a href="#links">links</a><a href="luvless/">luvless</a></div></div></nav>
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:56px;align-items:center;padding-top:72px;padding-bottom:88px}
+.hero h1{font-size:clamp(64px,10vw,120px);line-height:.95;margin:0 0 18px;font-weight:800;letter-spacing:-.04em}
+.hero h1 span{color:var(--acc)}
+.hero p{font-size:19px;color:var(--mut);margin:0 0 30px;max-width:28em}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:12px;font-weight:800;text-decoration:none}
+.btn.a{background:var(--acc);color:#0b0b0f}.btn.g{border:1px solid var(--line);margin-left:10px}
+/* discord profile */
+.pf{background:#232428;border-radius:16px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6);font-size:14px;color:#dbdee1}
+.bn{height:120px;background:linear-gradient(120deg,#2a2f6e,#7c8cff 60%,#b6c0ff)}
+.pb{padding:0 16px 16px;position:relative}
+.avw{position:absolute;top:-52px;left:14px;width:96px;height:96px;border-radius:50%;background:#232428;padding:6px}
+.av{width:100%;height:100%;border-radius:50%;background:#0b0b0f;display:grid;place-items:center;font-size:40px;font-weight:800;color:var(--acc)}
+.st{position:absolute;right:2px;bottom:4px;width:26px;height:26px;border-radius:50%;background:#23a55a;border:6px solid #232428}
+.bdg{display:flex;justify-content:flex-end;gap:6px;padding-top:12px;min-height:46px}
+.bdg span{background:#111214;border-radius:8px;padding:4px 8px;font-size:12px;font-weight:700;color:#b5bac1}
+.ib{background:#111214;border-radius:10px;padding:14px;margin-top:14px}
+.dn{font-size:22px;font-weight:800;color:#fff;line-height:1.2}
+.un{color:#b5bac1;margin-bottom:10px}
+.ib hr{border:0;border-top:1px solid #2e2f34;margin:12px 0}
+.ih{font-weight:800;color:#fff;font-size:13px;margin-bottom:6px}
+.roles{display:flex;flex-wrap:wrap;gap:6px}
+.roles span{display:inline-flex;align-items:center;gap:6px;background:#232428;border-radius:6px;padding:3px 8px;font-size:12px;font-weight:600}
+.roles i{width:10px;height:10px;border-radius:50%}
+.cx a{display:flex;align-items:center;gap:10px;text-decoration:none;padding:7px 8px;border-radius:8px;border:1px solid #2e2f34;margin-top:6px;color:#fff;font-weight:600}
+.cx a:hover{background:#1e1f22}
+.cx small{margin-left:auto;color:#949ba4;font-weight:500}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:44px;gap:40px}}
+</style>
+<header class="hero"><div class="wrap">
+  <div>
+    <h1>hi, i'm <span>kenji</span>.</h1>
+    <p>Director of noiz.bio, owner of the Luvless bot, editor and coder. I build Discord bots, run communities and cut videos.</p>
+    <a class="btn a" href="#projects">see my projects</a><a class="btn g" href="#links">links</a>
+  </div>
+  <div class="pf" aria-label="Discord-style profile card">
+    <div class="bn"></div>
+    <div class="pb">
+      <div class="avw"><div class="av">K</div><div class="st"></div></div>
+      <div class="bdg"><span>noiz.bio</span><span>luvless</span></div>
+      <div class="ib">
+        <div class="dn">kenji</div>
+        <div class="un">director · owner · editor · coder</div>
+        <hr>
+        <div class="ih">About me</div>
+        <div>building noiz.bio and the Luvless bot. if it's on discord, i probably coded it, edited it or run it.</div>
+        <hr>
+        <div class="ih">Roles</div>
+        <div class="roles" id="roles"></div>
+        <hr>
+        <div class="ih">Connections</div>
+        <div class="cx" id="cx"></div>
+      </div>
+    </div>
+  </div>
+</div></header>
+
+<style>
+#projects{padding:84px 0;border-top:1px solid var(--line);background:var(--panel)}
+.pj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column}
+.pc .role{color:var(--acc);font-weight:800;font-size:14px}
+.pc h3{font-size:30px;margin:4px 0 8px;letter-spacing:-.02em}
+.pc p{color:var(--mut);margin:0 0 20px}
+.pc .ls{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+.pc .ls a{text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:700;font-size:14px}
+.pc .ls a:hover{border-color:var(--acc)}
+</style>
+<section id="projects"><div class="wrap">
+  <h2>projects</h2>
+  <p class="lead">What I'm working on right now.</p>
+  <div class="pj">
+    <div class="pc"><span class="role">director</span><h3>noiz.bio</h3><p>Bio link pages for your socials, with a Discord community behind it.</p>
+      <div class="ls"><a href="https://noiz.bio">noiz.bio</a><a href="https://discord.gg/noiz">discord.gg/noiz</a></div></div>
+    <div class="pc"><span class="role">owner &amp; developer</span><h3>Luvless</h3><p>An SFW Discord server with its own self-coded bot: a luv game with families, animals and a daily boss, plus levels and moderation.</p>
+      <div class="ls"><a href="luvless/">bot page</a><a href="https://discord.gg/luvless">discord.gg/luvless</a><a href="luvless/terms.html">Terms</a><a href="luvless/privacy.html">Privacy</a></div></div>
+  </div>
+</div></section>
+
+<style>
+#links{padding:84px 0;border-top:1px solid var(--line)}
+.lk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.lk a{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;text-decoration:none;font-weight:700}
+.lk a:hover{border-color:var(--acc)}
+.lk small{display:block;color:var(--mut);font-weight:500;font-size:13px}
+.lk .ar{margin-left:auto;color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px}
+footer .r{margin-left:auto}
+</style>
+<section id="links"><div class="wrap">
+  <h2>links</h2>
+  <p class="lead">Find me everywhere else.</p>
+  <div class="lk" id="lk"></div>
+</div></section>
+<footer><div class="wrap"><span>© 2026 kenji</span><span class="r">contact: goddev@gmx.net</span></div></footer>
+
+<script>
+{
+const links=[
+ ['TikTok','@luvless.gg','https://www.tiktok.com/@luvless.gg'],
+ ['TikTok','@.maruvlr','https://www.tiktok.com/@.maruvlr'],
+ ['adore.wtf','adore.wtf/gott','https://adore.wtf/gott'],
+ ['noiz.bio','bio link pages','https://noiz.bio'],
+ ['Discord','NOIZ server','https://discord.gg/noiz'],
+ ['Discord','Luvless server','https://discord.gg/luvless']];
+const roles=[['director','#7c8cff'],['owner','#ff8fd1'],['editor','#ffd166'],['coder','#4ade80']];
+document.getElementById('lk').innerHTML=links.map(([a,b,u])=>`<a href="${u}"><span>${a}<small>${b}</small></span><span class="ar">↗</span></a>`).join('');
+document.getElementById('cx').innerHTML=links.slice(0,3).map(([a,b,u])=>`<a href="${u}">${a}<small>${b}</small></a>`).join('');
+document.getElementById('roles').innerHTML=roles.map(([r,c])=>`<span><i style="background:${c}"></i>${r}</span>`).join('');
+}
+</script>
+</body>
+</html>

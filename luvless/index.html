@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luvless Bot</title>
+<meta name="claude:search" content="Website for the Luvless Discord bot, a self-coded bot with a luv game for marrying, adopting, collecting animals, battling and a daily boss, plus levels, moderation and fun commands. Dark night-purple poster style with a chrome script logo, a sample Discord message and feature sections. Links to the server, Terms of Service and Privacy Policy.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Pacifico&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0a24;--deep:#150f38;--card:#211853;--line:rgba(210,185,255,.2);--ink:#efe9ff;--mut:#b6abdc;--pink:#ffb3e6;--lav:#cdb8f5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--pink)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.chrome{background:linear-gradient(180deg,#fff 0%,#f4eaff 24%,#cdb8f5 46%,#5a4592 52%,#e9c8ff 64%,#ffe2f3 84%,#fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #8f78cf) drop-shadow(0 3px 0 #2c2156) drop-shadow(0 0 22px rgba(255,150,225,.45))}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;font-weight:800;text-decoration:none;font-size:17px}
+.btn.main{background:linear-gradient(135deg,#7b6cff,#c58cff 55%,#ff9fd8);color:#fff;box-shadow:0 0 40px rgba(200,140,255,.45)}
+.btn.ghost{border:2px solid var(--line);color:var(--ink)}
+.btn:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(13,10,36,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
+nav .logo{font-family:Pacifico;font-size:28px;text-decoration:none}
+nav .links{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
+nav .links a{color:var(--mut);text-decoration:none;font-weight:700;font-size:15px}
+nav .links a:hover{color:var(--ink)}
+@media(max-width:620px){nav .links a.h{display:none}}
+</style>
+<nav><div class="wrap"><a href="../" style="color:var(--mut);text-decoration:none;font-weight:700;font-size:15px">← kenji</a><a class="logo chrome" href="#">Luvless</a><div class="links"><a class="h" href="#game">luv game</a><a class="h" href="#features">features</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div></div></nav>
+
+<style>
+.hero{position:relative;background:radial-gradient(90% 80% at 70% 30%,#33206b 0%,#1a1245 45%,var(--bg) 100%);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:70px;padding-bottom:90px;position:relative}
+.stars{position:absolute;inset:0;pointer-events:none}
+.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 8px #e8d6ff;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+.moon{position:absolute;right:6%;top:40px;width:90px;height:90px;border-radius:50%;box-shadow:-18px 10px 0 0 #ffe7a8;filter:drop-shadow(0 0 30px rgba(255,230,170,.5));transform:rotate(-20deg)}
+.hero h1{margin:0;font-family:Pacifico;font-weight:400;font-size:clamp(72px,12vw,150px);line-height:1.15;padding:0 6px}
+.hero .tag{font-family:Unbounded;font-weight:900;font-size:clamp(22px,3vw,34px);line-height:1.15;margin:10px 0 16px}
+.hero p{color:var(--mut);font-size:18px;max-width:34em;margin:0 0 28px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.disc{background:#2b2d31;border-radius:18px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06);font-size:15px;color:#dbdee1}
+.dm{display:flex;gap:14px;margin-bottom:16px}
+.av{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;color:#2a1a55}
+.who{font-weight:700;color:#fff}.who small{color:#949ba4;font-weight:500;margin-left:6px;font-size:12px}
+.bot{display:inline-block;background:#5865f2;color:#fff;font-size:11px;font-weight:800;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:2px}
+.emb{margin-top:8px;border-left:4px solid #ff9fd8;background:#232428;border-radius:6px;padding:14px 16px}
+.emb b{color:#fff;display:block;margin-bottom:6px;font-size:16px}
+.ring{display:flex;align-items:center;gap:12px;margin:12px 0 4px}
+.ring span:not(.chip){flex:1;height:2px;background:linear-gradient(90deg,#ffb3e6,#b9a2ff)}
+.chip{padding:5px 10px;border-radius:999px;background:#383a40;color:#fff;font-weight:700;font-size:13px}
+.btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btns span{background:#4e5058;color:#fff;border-radius:6px;padding:7px 14px;font-weight:600;font-size:14px}
+.btns span.g{background:#248046}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:44px}}
+</style>
+<header class="hero">
+  <div class="stars" id="stars"></div><div class="moon"></div>
+  <div class="wrap">
+    <div>
+      <h1 class="chrome">Luvless</h1>
+      <div class="tag">get married. adopt kids.<br>build a zoo. beat the boss.</div>
+      <p>The self-coded bot behind the Luvless Discord server: a full luv game with families, animals and a daily boss, plus levels, birthdays, giveaways and moderation that just works.</p>
+      <div class="cta"><a class="btn main" href="https://discord.gg/luvless">Join Luvless</a><a class="btn ghost" href="#game">See the luv game</a></div>
+    </div>
+    <div class="disc" aria-label="Example of the bot in a Discord chat">
+      <div class="dm"><div class="av" style="background:linear-gradient(135deg,#ffd1ef,#b9a2ff)">Y</div><div><div class="who">you <small>Today at 21:14</small></div>luv marry @lunaa</div></div>
+      <div class="dm"><div class="av" style="background:#ff9fd8">L</div><div style="flex:1"><div class="who">Luvless<span class="bot">APP</span> <small>Today at 21:14</small></div>
+        <div class="emb"><b>💍 a proposal!</b>@lunaa, you got a proposal from @you. Do you accept?
+          <div class="ring"><span class="chip">you</span><span></span><span class="chip">lunaa</span></div>
+          <div class="btns"><span class="g">Accept</span><span>Decline</span></div>
+        </div></div></div>
+      <div style="color:#949ba4;font-size:12px">Sample message</div>
+    </div>
+  </div>
+</header>
+
+<style>
+.band{padding:80px 0;border-top:1px solid var(--line)}
+.band.alt{background:var(--deep)}
+.band h2{font-family:Unbounded;font-weight:900;font-size:clamp(30px,4.4vw,48px);line-height:1.08;margin:0 0 14px}
+.band .lead{color:var(--mut);font-size:18px;max-width:40em;margin:0 0 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.f h3{margin:0 0 6px;font-size:20px}
+.f p{margin:0 0 12px;color:var(--mut)}
+.f code{display:inline-block;margin:3px 4px 0 0;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:13px;color:var(--lav)}
+</style>
+<section class="band alt" id="game"><div class="wrap">
+  <h2>the luv game</h2>
+  <p class="lead">Earn luvs every day, collect animals, start a family and team up against the daily boss. Every command starts with <strong>luv</strong>.</p>
+  <div class="grid" id="game-grid"></div>
+  <p style="color:var(--mut);font-size:14px;margin:26px 0 0">Luvs and items are play money and have no real value.</p>
+</div></section>
+
+<section class="band" id="features"><div class="wrap">
+  <h2>everything else your server needs</h2>
+  <p class="lead">One bot instead of five. Slash commands work, and so does the short prefix: <strong>,rank</strong> or <strong>,tr hello</strong>.</p>
+  <div class="grid" id="feat-grid"></div>
+</div></section>
+
+<style>
+.end{padding:90px 0;text-align:center;background:radial-gradient(70% 90% at 50% 100%,#3a2378 0%,var(--bg) 70%);border-top:1px solid var(--line)}
+.end .big{font-family:Pacifico;font-size:clamp(60px,10vw,110px);line-height:1.2;margin:0}
+.end p{color:var(--mut);font-size:18px;margin:6px 0 28px}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+footer .r{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+</style>
+<section class="end"><div class="wrap">
+  <p class="big chrome">come say hi</p>
+  <p>SFW community · rep the luv tag</p>
+  <a class="btn main" href="https://discord.gg/luvless">discord.gg/luvless</a>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Luvless · made by <a href="../">kenji</a> · contact: goddev@gmx.net</span><span class="r"><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></span></div></footer>
+
+<script>
+{
+const game=[
+ ['Family','Propose, get married, adopt kids and grow your family tree.',['luv marry','luv adopt','luv tree']],
+ ['Zoo','Hunt for 30 animals, build a team and battle your friends.',['luv hunt','luv zoo','luv battle']],
+ ['Daily boss','The whole server fights one boss together. Everyone who hits it gets rewards.',['luv boss','luv quests']],
+ ['Money','Claim luvs daily, flip coins, spin the slots and shop for charms.',['luv daily','luv slots','luv shop']],
+ ['Pets','Feed and play with your pet, or trade animals with others.',['luv pet','luv sp','luv trade']],
+ ['Profile','Show off your stats and climb the leaderboards.',['luv profile','luv top']]];
+const feat=[
+ ['Levels','XP for chatting, ranks and message leaderboards.',['/rank','/leaderboard','/messages']],
+ ['Quote images','Turn any message into an image for the quote channel.',[',quote']],
+ ['Birthdays & AFK','Birthday wishes and AFK replies when someone pings you.',['/birthday set','/afk','/return']],
+ ['Moderation','Warnings, timeouts, jail, bans and purge with clean logs.',['/warn','/timeout','/jail']],
+ ['Server tools','Tickets, giveaways, polls, role panels, verification and join-to-create voice.',['/giveaway start','/rolepanel','/jointocreate on']],
+ ['Fun','Ship, rate, roast, 8ball and more than a dozen others.',['/ship','/8ball','/roast']]];
+const card=([h,p,c])=>`<div class="f"><h3>${h}</h3><p>${p}</p>${c.map(x=>`<code>${x}</code>`).join('')}</div>`;
+document.getElementById('game-grid').innerHTML=game.map(card).join('');
+document.getElementById('feat-grid').innerHTML=feat.map(card).join('');
+let s='';for(let i=0;i<60;i++){const r=k=>{const x=Math.sin((i+1)*k)*43758.5453;return x-Math.floor(x)};s+=`<i style="left:${r(12.9)*100}%;top:${r(78.2)*100}%;animation-delay:${r(3.3)*3}s;opacity:${.4+r(9.1)*.6}"></i>`}
+document.getElementById('stars').innerHTML=s;
+}
+</script>
+</body>
+</html>

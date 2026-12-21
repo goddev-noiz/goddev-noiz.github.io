@@ -11,7 +11,7 @@
 @font-face{font-family:SG;src:url(fonts/sg-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:SG;src:url(fonts/sg-500.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:SG;src:url(fonts/sg-700.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{color-scheme:dark;--bg:#0a0a0b;--ink:#f2f2f2;--mut:#a9a9ad;--dim:#6f6f74;--red:#c22a24;--red2:#e14b44;--gl:rgba(255,255,255,.05);--gb:rgba(255,255,255,.12)}
+:root{color-scheme:dark;--bg:#0a0a0b;--ink:#f2f2f2;--mut:#a9a9ad;--dim:#6f6f74;--red:#f2f2f2;--red2:#ffffff;--gr:#8e8e94;--gl:rgba(255,255,255,.05);--gb:rgba(255,255,255,.12)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 SG,system-ui,sans-serif;overflow-x:clip}
@@ -25,21 +25,31 @@ main,nav,footer{position:relative;z-index:1}
 .glass{background:var(--gl);border:1px solid var(--gb);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:24px}
 .h{font-family:Unb;font-weight:900;letter-spacing:-.03em;line-height:1}
 h2.h{font-size:clamp(42px,6vw,80px);margin:0 0 30px}
-h2.h em{font-style:normal;color:var(--red)}
+h2.h em{font-style:normal;color:#6f6f75}
 .btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;transition:transform .25s,background .25s}
 .btn:hover{transform:translateY(-3px)}
-.btn.r{background:var(--red);color:#fff}
-.btn.r:hover{background:#d0322b}
+.btn.r{background:#f2f2f2;color:#0a0a0b}
+.btn.r:hover{background:#fff}
 .btn.g{background:rgba(255,255,255,.08);border:1px solid var(--gb);backdrop-filter:blur(10px)}
 .btn.g:hover{background:rgba(255,255,255,.14)}
 :focus-visible{outline:2px solid var(--red2);outline-offset:3px}
-section{padding:90px 0}
+section{padding:90px 0;position:relative;overflow-x:clip}
+section[data-wm]::before{content:attr(data-wm);position:absolute;left:50%;bottom:-.12em;transform:translateX(-50%) translateY(var(--wy,0px));font-family:Unb;font-weight:900;font-size:clamp(120px,20vw,300px);line-height:.9;letter-spacing:-.04em;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.13);pointer-events:none;z-index:-1}
+.amb{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.amb::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1.4px);background-size:30px 30px;-webkit-mask-image:radial-gradient(70% 60% at 50% 50%,#000,transparent);mask-image:radial-gradient(70% 60% at 50% 50%,#000,transparent)}
+.amb i{position:absolute;width:46vw;height:46vw;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.11),transparent 65%);filter:blur(20px);animation:drift 26s ease-in-out infinite alternate}
+.amb i:nth-child(1){left:-12vw;top:10vh}
+.amb i:nth-child(2){right:-14vw;top:40vh;animation-duration:32s;animation-delay:-8s}
+.amb i:nth-child(3){left:30vw;bottom:-22vw;animation-duration:38s;animation-delay:-16s}
+@keyframes drift{50%{transform:translate(8vw,-6vh) scale(1.15)}100%{transform:translate(-6vw,8vh) scale(.9)}}
+.grain{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .rv{opacity:0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div class="amb" aria-hidden="true"><i></i><i></i><i></i></div><div class="grain" aria-hidden="true"></div>
 
 <style>
 nav{position:fixed;inset:0 0 auto;z-index:20;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
@@ -59,26 +69,31 @@ nav .l a:hover{color:#fff}
 @media(max-width:760px){.hero{padding-top:calc(48vh - 60px);min-height:0}}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:center;width:100%}
 .kick{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid var(--gb);backdrop-filter:blur(10px);border-radius:999px;padding:7px 15px;font-size:14px;margin-bottom:22px}
-.kick i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(194,42,36,.6);animation:pu 2s infinite}
-@keyframes pu{70%{box-shadow:0 0 0 10px rgba(194,42,36,0)}100%{box-shadow:0 0 0 0 rgba(194,42,36,0)}}
+.kick i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(255,255,255,.5);animation:pu 2s infinite}
+@keyframes pu{70%{box-shadow:0 0 0 10px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
 .hero h1{font-size:clamp(76px,11vw,160px);margin:0;padding-bottom:.1em;background:linear-gradient(180deg,#fff 40%,rgba(255,255,255,.35));-webkit-background-clip:text;background-clip:text;color:transparent}
 .roles{font-family:Unb;font-weight:700;font-size:clamp(15px,1.6vw,19px);height:1.5em;overflow:hidden;margin:4px 0 16px;color:#e6e6e8}
 .roles div{animation:roll 12.5s infinite cubic-bezier(.7,0,.3,1)}
 .roles p{margin:0;height:1.5em;line-height:1.5em}
-.roles span{color:var(--red2)}
+.roles span{color:var(--gr)}
 @keyframes roll{0%,16%{transform:translateY(0)}20%,36%{transform:translateY(-1.5em)}40%,56%{transform:translateY(-3em)}60%,76%{transform:translateY(-4.5em)}80%,96%{transform:translateY(-6em)}100%{transform:translateY(-7.5em)}}
 .hero .sub{font-size:19px;color:#c9c9cc;max-width:30em;margin:0 0 30px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-.dc{width:100%;max-width:370px;justify-self:end;background:#111214;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.15);box-shadow:0 40px 90px rgba(0,0,0,.65);color:#dbdee1;animation:bob 6s ease-in-out infinite}
+.dc{width:100%;max-width:380px;justify-self:end;border-radius:26px;overflow:hidden;background:rgba(14,14,16,.72);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px);box-shadow:0 40px 90px rgba(0,0,0,.65);animation:bob 6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-12px)}}
-.dc .bn{height:130px;background:#000 url(img/banner.jpg) center/cover}
-.dc .bd{position:relative;padding:0 18px 18px}
-.dc .av{position:absolute;top:-58px;left:14px;width:116px;height:116px;border-radius:50%;border:7px solid #111214;background:#000 url(img/avatar.jpg) center/cover}
-.dc .st{margin-left:132px;margin-top:10px;display:inline-block;background:#2b2d31;border-radius:12px;padding:7px 12px;font-size:14px;color:#fff}
-.dc .nm{margin-top:22px;font-size:24px;font-weight:700;color:#fff;line-height:1.2}
-.dc .un{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:4px}
-.dc .tg{background:#2b2d31;border-radius:6px;padding:1px 7px;font-weight:700;font-size:12px;color:#fff}
-.dc .msg{margin-top:16px;display:flex;justify-content:center;align-items:center;min-height:44px;border-radius:8px;background:#5865f2;color:#fff;font-weight:700}
+.dc .bn{position:relative;height:150px;background:#000 url(img/banner.jpg) center/cover;filter:grayscale(1) contrast(1.45) brightness(.92)}
+.dc .bn::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='1.1' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E"),linear-gradient(180deg,transparent 45%,rgba(14,14,16,.95));mix-blend-mode:normal}
+.dc .bd{position:relative;padding:0 24px 24px}
+.dc .av{width:104px;height:104px;border-radius:50%;margin-top:-52px;position:relative;background:#000 url(img/avatar.jpg) center/cover;filter:grayscale(1) contrast(1.15);box-shadow:0 0 0 4px rgba(14,14,16,1),0 0 0 5px rgba(255,255,255,.25)}
+.dc .on{position:absolute;left:142px;top:12px;display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#cfcfd2;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:4px 11px}
+.dc .on i{width:7px;height:7px;border-radius:50%;background:#fff}
+.dc .nm{margin-top:14px;font-family:Unb;font-weight:900;font-size:26px;color:#fff;line-height:1.1;letter-spacing:-.02em}
+.dc .un{display:flex;align-items:center;gap:8px;font-size:14px;color:#9a9aa0;margin-top:6px}
+.dc .tg{border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:0 7px;font-weight:700;font-size:12px;color:#fff}
+.dc .rw2{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.dc .rw2 span{font-size:13px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#d3d3d6}
+.dc .msg{margin-top:20px;display:flex;justify-content:center;align-items:center;gap:10px;min-height:48px;border-radius:14px;background:#f2f2f2;color:#0a0a0b;font-weight:700;transition:background .2s}
+.dc .msg:hover{background:#fff}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.dc{justify-self:start}}
 </style>
 <header class="hero" id="top"><div class="bgimg" id="bgimg"></div><div class="bgfade"></div><div class="wrap" style="position:relative;z-index:1">
@@ -89,7 +104,7 @@ nav .l a:hover{color:#fff}
     <p class="sub">Project and community manager, VFX editor and developer from Germany. Esports management from 2019 to 2024.</p>
     <div class="cta"><a class="btn r" href="#contact">contact me</a><a class="btn g" href="#timeline">my timeline</a></div>
   </div>
-  <div class="dc rv" aria-label="My Discord profile"><div class="bn"></div><div class="bd"><div class="av"></div><div class="st">/luvless</div><div class="nm">n.gott</div><div class="un">n.gott <span class="tg">♡ luv</span></div><a class="msg" id="dm1" href="#contact">Message</a></div></div>
+  <div class="dc rv" aria-label="My Discord profile"><div class="bn"></div><div class="bd"><div class="av"></div><span class="on"><i></i>discord · /luvless</span><div class="nm">n.gott</div><div class="un">@n.gott <span class="tg">♡ luv</span></div><div class="rw2"><span>noiz.bio</span><span>luvless</span><span>VFX</span></div><a class="msg" id="dm1" href="#contact">Message me on Discord</a></div></div>
 </div></header>
 
 <style>
@@ -102,7 +117,7 @@ nav .l a:hover{color:#fff}
 .facts span{font-size:14px;color:var(--mut)}
 @media(max-width:900px){.ab{grid-template-columns:minmax(0,1fr);gap:24px}}
 </style>
-<section id="about"><div class="wrap">
+<section id="about" data-wm="about"><div class="wrap">
   <div class="ab glass rv">
     <div><h2 class="h">About <em>me</em></h2></div>
     <div>
@@ -119,18 +134,18 @@ nav .l a:hover{color:#fff}
 .tlb .hint{color:var(--dim);font-size:14px}
 .track{position:relative;height:190px;margin:10px 8px 0;overflow:visible}
 .line{position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(255,255,255,.14);border-radius:2px}
-.fill{position:absolute;left:0;top:50%;height:2px;background:linear-gradient(90deg,rgba(194,42,36,.3),var(--red2));border-radius:2px;transition:width .5s cubic-bezier(.2,.7,.2,1);box-shadow:0 0 14px rgba(225,75,68,.5)}
+.fill{position:absolute;left:0;top:50%;height:2px;background:linear-gradient(90deg,rgba(255,255,255,.2),#fff);border-radius:2px;transition:width .5s cubic-bezier(.2,.7,.2,1);box-shadow:0 0 14px rgba(255,255,255,.35)}
 .nd{position:absolute;top:50%;transform:translate(-50%,-50%);background:none;border:0;padding:0;cursor:pointer;color:inherit;font:inherit;width:44px;height:44px;display:grid;place-items:center}
 .nd .dt{width:16px;height:16px;border-radius:50%;background:#0a0a0b;border:2px solid rgba(255,255,255,.6);transition:transform .25s,background .25s,border-color .25s}
 .nd .yl{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:Unb;font-weight:900;font-size:18px;color:#d5d5d8;transition:color .25s}
 .nd .tt{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;color:var(--mut)}
 .nd.up .yl{bottom:52px}.nd.up .tt{bottom:34px}
 .nd.dn .yl{top:34px}.nd.dn .tt{top:58px}
-.nd:hover .dt,.nd.on .dt{transform:scale(1.5);background:var(--red2);border-color:var(--red2);box-shadow:0 0 0 6px rgba(225,75,68,.18)}
+.nd:hover .dt,.nd.on .dt{transform:scale(1.6);background:#fff;border-color:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.14)}
 .nd.on .yl,.nd:hover .yl{color:#fff}
-.nd.now .dt{border-color:var(--red2)}
+.nd.now .dt{border-color:#fff;background:#fff}
 .detail{margin-top:24px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:28px;padding:26px 28px;border-radius:18px;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.1);min-height:170px}
-.detail .yy{font-family:Unb;font-weight:900;font-size:32px;line-height:1;color:var(--red2)}
+.detail .yy{font-family:Unb;font-weight:900;font-size:32px;line-height:1;color:#fff}
 .detail .rl{color:var(--mut);font-size:14px;margin-top:8px}
 .detail h3{font-family:Unb;font-weight:900;font-size:clamp(22px,2.4vw,30px);margin:0 0 8px;line-height:1.1}
 .detail p{margin:0 0 14px;color:#d2d2d5}
@@ -140,7 +155,7 @@ nav .l a:hover{color:#fff}
 @keyframes sw{from{opacity:0;transform:translateY(10px)}}
 @media(max-width:760px){.track{height:auto;margin:14px 0 0;display:grid;gap:2px;padding-left:30px}.line{left:9px;right:auto;top:14px;bottom:14px;width:2px;height:auto}.fill{display:none}.nd{position:relative;left:auto!important;top:auto;transform:none;width:auto;height:auto;min-height:44px;display:flex;align-items:center;gap:12px;justify-content:flex-start;text-align:left}.nd .dt{position:absolute;left:-28px}.nd .yl,.nd .tt,.nd.up .yl,.nd.up .tt,.nd.dn .yl,.nd.dn .tt{position:static;transform:none}.nd .yl{font-size:16px}.detail{grid-template-columns:minmax(0,1fr);gap:10px}}
 </style>
-<section id="timeline"><div class="wrap">
+<section id="timeline" data-wm="2019–26"><div class="wrap">
   <div class="tlb glass rv">
     <div class="top"><h2 class="h">Time<em>line</em></h2><span class="hint" id="hint">hover a point for details</span></div>
     <div class="trackw"><div class="track" id="track"><div class="line"></div><div class="fill" id="fill"></div></div></div>
@@ -151,7 +166,7 @@ nav .l a:hover{color:#fff}
 <style>
 .wk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .wc{padding:28px 26px 26px;display:flex;flex-direction:column;min-height:330px;transition:transform .35s,border-color .35s,background .35s}
-.wc:hover{transform:translateY(-8px);border-color:rgba(225,75,68,.5);background:rgba(255,255,255,.07)}
+.wc:hover{transform:translateY(-8px);border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.07)}
 .wc .rl{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
 .wc .rl i{width:8px;height:8px;border-radius:50%;background:var(--red)}
 .wc h3{font-family:Unb;font-weight:900;font-size:clamp(26px,2.6vw,34px);margin:16px 0 10px;line-height:1.05}
@@ -162,7 +177,7 @@ nav .l a:hover{color:#fff}
 .wc:nth-child(2){transition-delay:.08s}.wc:nth-child(3){transition-delay:.16s}
 @media(max-width:900px){.wk{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="work"><div class="wrap">
+<section id="work" data-wm="work"><div class="wrap">
   <h2 class="h rv">What I <em>do</em></h2>
   <div class="wk">
     <div class="wc glass rv"><span class="rl"><i></i>community lead &amp; growth officer</span><h3>noiz.bio</h3><p>Bio link pages for your socials, used by more than 20,000 people, with a Discord community of over 3,000 members.</p><div class="ls"><a href="https://noiz.bio">noiz.bio</a><a href="https://discord.gg/noiz">discord.gg/noiz</a></div></div>
@@ -173,7 +188,7 @@ nav .l a:hover{color:#fff}
 
 <style>
 .vp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;padding:clamp(28px,5vw,56px);position:relative;overflow:hidden}
-.vp::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 90% at 0% 100%,rgba(194,42,36,.45),transparent 70%);pointer-events:none}
+.vp::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 90% at 0% 100%,rgba(255,255,255,.08),transparent 70%);pointer-events:none}
 .vp h2.h{margin:0;position:relative;font-size:clamp(46px,6.5vw,92px)}
 .vl{position:relative}
 .vl div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.12)}
@@ -182,12 +197,13 @@ nav .l a:hover{color:#fff}
 .vl b{font-family:Unb;font-weight:900;font-size:clamp(18px,2.1vw,26px);text-align:right;line-height:1.1}
 @media(max-width:900px){.vp{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="valorant" style="padding-top:0"><div class="wrap">
+<section id="valorant" data-wm="valorant" style="padding-top:0"><div class="wrap">
   <div class="vp glass rv">
     <h2 class="h">Ex tier 3<br><em>pro.</em></h2>
     <div class="vl">
       <div><small>former pro<br>tier 3</small><b>Team Beneath Reality</b></div>
       <div><small>scouted by</small><b>Wave Esports</b></div>
+      <div><small>on stage 2025</small><b>JBL · Red Bull · Razer</b></div>
       <div><small>competitive</small><b>Valorant</b></div>
     </div>
   </div>
@@ -210,10 +226,10 @@ nav .l a:hover{color:#fff}
 .ph .pb{display:flex;gap:8px;margin-top:12px}
 .ph .pb img{width:26px;height:26px;object-fit:contain}
 .ph .pu{position:absolute;left:0;right:0;bottom:20px;text-align:center;font-size:13px;color:#aaa}
-.ph .live{position:absolute;top:20px;left:20px;background:var(--red);color:#fff;font-weight:700;font-size:12px;padding:3px 9px;border-radius:999px}
+.ph .live{position:absolute;top:20px;left:20px;background:#f2f2f2;color:#0a0a0b;font-weight:700;font-size:12px;padding:3px 9px;border-radius:999px}
 @media(max-width:900px){#noiz .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="noiz"><div class="wrap">
+<section id="noiz" data-wm="noiz"><div class="wrap">
   <div class="rv">
     <h2 class="h">My <em>noiz</em></h2>
     <p>This is my own page on noiz.bio. adore.wtf is a vanity link for noiz, so adore.wtf/gott and noiz.bio/gott lead to the same profile.</p>
@@ -238,7 +254,7 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap}
 footer .r2{margin-left:auto;display:flex;gap:18px}
 footer a:hover{color:#fff}
 </style>
-<section id="contact" style="padding-top:20px"><div class="wrap">
+<section id="contact" data-wm="hi." style="padding-top:20px"><div class="wrap">
   <div class="cp glass rv">
     <h2 class="h">Let's <em>talk</em></h2>
     <p>Fastest way: add me or DM me on Discord.</p>
@@ -260,10 +276,11 @@ document.getElementById('facts').innerHTML=facts.map(([b,s])=>`<div><b>${b}</b><
 // timeline: [position %, year, short label, title, role, text, tags, now]
 const TL=[
  [0,'2019','Esports management','Esports management','Manager','Where it started: managing competitive Fortnite rosters.',['Fortnite','roster management']],
- [28,'2021','EGY · Sarrow · NXT','EGY, Sarrow & NXT','Owner & manager','Owned and managed three teams with communities of 2,000 to 20,000 members and players at tier 3 to tier 2 pro level.',['3 teams','2k–20k members','tier 3–2 pros']],
- [42,'2022','Trinity Talents','Trinity Talents founded','Founder','Founded an esports management agency with 30 clients, who in turn managed clients of their own.',['agency','30 clients','esports management']],
- [62,'2024','/mwahh & guilds','Guilds like /mwahh','Founder & lead','Left esports management and started building communities: founded and led Discord guilds like /mwahh with 20,000 to 40,000 members, from 2024 into 2025.',['20k–40k members','2024–2025','community']],
- [76,'2025','Trinity closed','Trinity Talents closed','Founder','Closed Trinity Talents after three years. Since then I manage projects in general instead of esports.',['2022–2025']],
+ [26,'2021','EGY · Sarrow · NXT','EGY, Sarrow & NXT','Owner & manager','Owned and managed three teams with communities of 2,000 to 20,000 members and players at tier 3 to tier 2 pro level.',['3 teams','2k–20k members','tier 3–2 pros']],
+ [38,'2022','Trinity Talents','Trinity Talents founded','Founder','Founded an esports management agency with 30 clients, who in turn managed clients of their own.',['agency','30 clients','esports management']],
+ [58,'2024','/mwahh & guilds','Guilds like /mwahh','Founder & lead','Left esports management and started building communities: founded and led Discord guilds like /mwahh with 20,000 to 40,000 members, from 2024 into 2025.',['20k–40k members','2024–2025','community']],
+ [69,'2025','Beneath Reality','Team Beneath Reality','Tier 3 pro · Valorant','Played Valorant at tier 3 for Team Beneath Reality, including on-stage tournaments sponsored by JBL, Red Bull and Razer. Scouted by Wave Esports.',['tier 3 pro','on stage','JBL · Red Bull · Razer','scouted by Wave Esports']],
+ [80,'2025','Trinity closed','Trinity Talents closed','Founder','Closed Trinity Talents after three years. Since then I manage projects in general instead of esports.',['2022–2025']],
  [89,'2026','noiz.bio','noiz.bio','Community Lead & Growth Officer','Leading community and growth at noiz.bio as director: bio link pages used by more than 20,000 people, with a Discord of over 3,000 members.',['director','growth','20k+ users'],1],
  [100,'2026','Luvless bot','Luvless bot','Owner & developer','Coding my own Discord bot and growing it beyond my server: a full luv game, levels, tickets and moderation with 100 commands.',['developer','discord bot','100 commands'],1]];
 const track=document.getElementById('track'),fill=document.getElementById('fill'),det=document.getElementById('detail');
@@ -290,7 +307,8 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 const nv=document.querySelector('nav'),bg=document.getElementById('bgimg');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const onScroll=()=>{nv.classList.toggle('sc',scrollY>40);if(!still)bg.style.transform=`translateY(${(scrollY*.25).toFixed(1)}px)`};
+const wms=[...document.querySelectorAll('section[data-wm]')];
+const onScroll=()=>{nv.classList.toggle('sc',scrollY>40);if(!still)wms.forEach(w=>{const r=w.getBoundingClientRect();w.style.setProperty('--wy',((r.top)*-.15).toFixed(1)+'px')});if(!still)bg.style.transform=`translateY(${(scrollY*.25).toFixed(1)}px)`};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 }
 </script>

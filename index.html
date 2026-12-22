@@ -321,7 +321,7 @@ const TL=[
  [69,'2025','Beneath Reality','Team Beneath Reality','Tier 3 pro · Valorant','Played Valorant at tier 3 for Team Beneath Reality, including on-stage tournaments sponsored by JBL, Red Bull and Razer. Scouted by Wave Esports.',['tier 3 pro','on stage','JBL · Red Bull · Razer','scouted by Wave Esports']],
  [80,'2025','Trinity closed','Trinity Talents closed','Founder','Closed Trinity Talents after three years. Since then I manage projects in general instead of esports.',['2022–2025']],
  [89,'2026','noiz.bio','noiz.bio','Community Lead & Growth Officer','Leading community and growth at noiz.bio as director: bio link pages used by more than 20,000 people, with a Discord of over 3,000 members.',['director','growth','20k+ users'],1],
- [100,'2026','Luvless bot','Luvless bot','Owner & developer','Coding my own Discord bot and growing it beyond my server: a full luv game, levels, tickets and moderation with 100 commands.',['developer','discord bot','100 commands'],1]];
+ [100,'2026','Luvless bot','Luvless bot','Owner & developer','Coding my own Discord bot and growing it beyond my server: a full luv game, levels, tickets, moderation and raid protection with 131 commands.',['developer','discord bot','131 commands'],1]];
 const track=document.getElementById('track'),fill=document.getElementById('fill'),det=document.getElementById('detail');
 track.insertAdjacentHTML('beforeend',TL.map((e,i)=>`<button style="--d:${i}" class="nd ${i%2?'dn':'up'} ${e[7]?'now':''}" data-i="${i}" data-l="${e[0]}" aria-label="${e[1]}: ${e[3]}"><span class="dt"></span><span class="yl">${e[1]}</span><span class="tt">${e[2]}</span></button>`).join(''));
 const nodes=[...track.querySelectorAll('.nd')];nodes.forEach(n=>n.style.left=n.dataset.l+'%');

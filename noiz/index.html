@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>noiz · kenji</title>
+<meta name="description" content="What noiz.bio is, explained by kenji, community lead at noiz. With my own page as an example and my collective.">
+<link rel="icon" type="image/png" sizes="64x64" href="../favicon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+@font-face{font-family:Unb;src:url(../fonts/unb-900.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:Unb;src:url(../fonts/unb-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:SG;src:url(../fonts/sg-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:SG;src:url(../fonts/sg-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:SG;src:url(../fonts/sg-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:dark;--bg:#0a0a0b;--ink:#f2f2f2;--mut:#a9a9ad;--dim:#6f6f74;--red:#f2f2f2;--red2:#ffffff;--gr:#8e8e94;--gl:rgba(255,255,255,.05);--gb:rgba(255,255,255,.12)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 SG,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+main,nav,footer{position:relative;z-index:1}
+.glass{background:var(--gl);border:1px solid var(--gb);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:24px}
+.h{font-family:Unb;font-weight:900;letter-spacing:-.03em;line-height:1}
+h2.h{font-size:clamp(42px,6vw,80px);margin:0 0 30px}
+h2.h em{font-style:normal;color:#6f6f75}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;transition:transform .25s,background .25s,translate .25s ease-out}
+.btn:hover{transform:translateY(-3px)}
+.btn.r{background:#f2f2f2;color:#0a0a0b}
+.btn.r:hover{background:#fff}
+.btn.g{background:rgba(255,255,255,.08);border:1px solid var(--gb);backdrop-filter:blur(10px)}
+.btn.g:hover{background:rgba(255,255,255,.14)}
+:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
+section{padding:90px 0;position:relative;overflow-x:clip}
+section[data-wm]::before{content:attr(data-wm);position:absolute;left:50%;bottom:-.12em;transform:translateX(-50%) translateY(var(--wy,0px));font-family:Unb;font-weight:900;font-size:clamp(120px,20vw,300px);line-height:.9;letter-spacing:-.04em;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.13);pointer-events:none;z-index:-1}
+.prog{position:fixed;left:0;top:0;height:2px;width:100%;background:#fff;transform-origin:left;transform:scaleX(0);z-index:40}
+.cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1px solid rgba(255,255,255,.7);pointer-events:none;z-index:70;transition:width .25s,height .25s,margin .25s,background .25s,opacity .3s;opacity:0;mix-blend-mode:difference}
+.cur.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:#fff}
+@media (hover:none),(pointer:coarse){.cur{display:none}}
+.tilt{transform-style:preserve-3d;will-change:transform}
+.amb{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.amb::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1.4px);background-size:30px 30px;-webkit-mask-image:radial-gradient(70% 60% at 50% 50%,#000,transparent);mask-image:radial-gradient(70% 60% at 50% 50%,#000,transparent)}
+.amb i{position:absolute;width:46vw;height:46vw;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.11),transparent 65%);filter:blur(20px);animation:drift 26s ease-in-out infinite alternate}
+.amb i:nth-child(1){left:-12vw;top:10vh}
+.amb i:nth-child(2){right:-14vw;top:40vh;animation-duration:32s;animation-delay:-8s}
+.amb i:nth-child(3){left:30vw;bottom:-22vw;animation-duration:38s;animation-delay:-16s}
+@keyframes drift{50%{transform:translate(8vw,-6vh) scale(1.15)}100%{transform:translate(-6vw,8vh) scale(.9)}}
+.grain{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h2.h{clip-path:inset(-10% 0 105% 0);transform:translateY(24px);transition:clip-path 1.1s cubic-bezier(.2,.8,.2,1),transform 1.1s cubic-bezier(.2,.8,.2,1)}
+h2.h.in,.in h2.h{clip-path:inset(-10% -5% -20% -5%);transform:none}
+.rv{opacity:0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+nav{position:fixed;inset:0 0 auto;z-index:20;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
+nav.sc{background:rgba(10,10,11,.7);backdrop-filter:blur(14px);border-color:rgba(255,255,255,.08)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:72px}
+nav .bk{color:#cfcfd2;font-size:15px;font-weight:500}nav .bk:hover{color:#fff}
+nav .lg{font-family:Unb;font-weight:900;font-size:20px}
+nav .l{margin-left:auto;display:flex;gap:22px}
+nav .l a{color:#cfcfd2;font-size:15px;font-weight:500}nav .l a:hover{color:#fff}
+@media(max-width:820px){nav .l a.hd{display:none}}
+@media(max-width:480px){nav .wrap{gap:14px}nav .l{gap:16px}}
+
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:130px 0 170px;overflow:hidden}
+.hero .wrap{width:100%}
+.kick{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid var(--gb);backdrop-filter:blur(10px);border-radius:999px;padding:7px 15px;font-size:14px;margin-bottom:26px}
+.kick i{width:8px;height:8px;border-radius:50%;background:#fff;animation:pu 2s infinite}
+@keyframes pu{0%{box-shadow:0 0 0 0 rgba(255,255,255,.5)}70%{box-shadow:0 0 0 10px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.hero h1{font-size:clamp(50px,9.6vw,136px);margin:0 0 26px;letter-spacing:-.045em}
+.hero h1 span{display:block;color:#77777d}
+.hero h1 b{display:block;font-weight:900;background:linear-gradient(180deg,#fff 38%,rgba(255,255,255,.35));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.12em}
+.hero p{font-size:clamp(18px,1.9vw,22px);color:#d0d0d3;max-width:33em;margin:0 0 32px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.eq{position:absolute;left:0;right:0;bottom:0;height:170px;display:flex;align-items:flex-end;gap:clamp(3px,.5vw,7px);padding:0 10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.eq i{flex:1;height:100%;border-radius:4px 4px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.07));transform:scaleY(var(--h));transform-origin:bottom;animation:eq var(--t) ease-in-out var(--d) infinite alternate}
+@keyframes eq{to{transform:scaleY(calc(var(--h)*.28 + .03))}}
+
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 0}
+.nums div{padding:26px 28px;border-left:1px solid rgba(255,255,255,.1)}.nums div:first-child{border:0}
+.nums b{font-family:Unb;font-weight:900;font-size:clamp(26px,3.4vw,46px);line-height:1.05;display:block;letter-spacing:-.03em}
+.nums span{color:var(--mut);font-size:15px}
+.src{color:#8b8b91;font-size:13px;margin:14px 4px 0}
+@media(max-width:820px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div{padding:20px}.nums div:nth-child(3){border-left:0}.nums div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1)}}
+
+.can{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.c{grid-column:span 2;padding:28px 26px;transition:transform .35s ease-out,border-color .35s,background .35s,opacity 1s;display:flex;flex-direction:column}
+.c.w{grid-column:span 3}
+.c:hover{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.07)}
+.c h3{font-family:Unb;font-weight:900;font-size:clamp(20px,2vw,26px);line-height:1.12;margin:0 0 10px;letter-spacing:-.02em}
+.c p{margin:0;color:#c3c3c6}
+.c .v{height:92px;margin-bottom:24px;display:flex;align-items:center}
+@media(max-width:900px){.can{grid-template-columns:minmax(0,1fr)}.c,.c.w{grid-column:auto}.c .v{height:80px;margin-bottom:18px}}
+.sw{display:flex;gap:10px;width:100%}.sw i{flex:1;height:86px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background-size:200% 200%;animation:swm 9s ease-in-out infinite alternate}
+.sw i:nth-child(1){background-image:radial-gradient(circle at 30% 30%,#fff,#555 30%,#111 70%)}.sw i:nth-child(2){background-image:repeating-linear-gradient(115deg,#0c0c0d 0 8px,#8c8c92 14px,#1b1b1d 22px)}.sw i:nth-child(3){background-image:conic-gradient(from 40deg,#0a0a0b,#d9d9dc,#2a2a2d,#77777d,#0a0a0b)}.sw i:nth-child(4){background-image:radial-gradient(#fff 1px,transparent 1.6px);background-size:12px 12px}
+@keyframes swm{to{background-position:100% 100%}}
+.ly{font-weight:700;font-size:19px;line-height:1.5}.ly span{display:block;color:#57575d;animation:ly 6s infinite}.ly span:nth-child(2){animation-delay:2s}.ly span:nth-child(3){animation-delay:4s}
+@keyframes ly{0%,30%{color:#fff}36%,100%{color:#57575d}}
+.pills{display:flex;flex-wrap:wrap;gap:7px}.pills span{font-size:14px;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.bars{display:flex;align-items:flex-end;gap:7px;height:84px;width:100%;max-width:300px}.bars i{flex:1;background:#d8d8db;border-radius:4px 4px 0 0;height:var(--p);transform:scaleY(0);transform-origin:bottom;transition:transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--n)*70ms + .2s)}.in .bars i{transform:none}.bars i:nth-child(odd){background:#77777d}
+.st{display:inline-flex;align-items:center;gap:12px;padding:12px 18px 12px 12px;border-radius:16px;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.12)}.st img{width:46px;height:46px;border-radius:50%;object-fit:cover;filter:grayscale(1)}.st b{display:block;line-height:1.2}.st small{color:var(--mut);font-size:14px}
+.id{font-family:Unb;font-weight:900;font-size:clamp(28px,3.6vw,46px);letter-spacing:-.03em;color:#6f6f75;white-space:nowrap}.id em{font-style:normal;color:#fff}
+
+.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.pr>div{padding:clamp(28px,4vw,44px)}
+.pr .pw{background:#efeff1;color:#0a0a0b;border-color:#efeff1}
+.pr h3{margin:0;font-size:18px;font-weight:700}
+.pr b{font-family:Unb;font-weight:900;font-size:clamp(46px,6vw,78px);letter-spacing:-.05em;line-height:1.1;display:block;margin:8px 0 2px}
+.pr small{font-size:16px;color:var(--mut)}.pr .pw small{color:#55555a}
+.pr p{margin:18px 0 0;color:#c9c9cc}.pr .pw p{color:#2a2a2d}
+@media(max-width:760px){.pr{grid-template-columns:minmax(0,1fr)}}
+
+.ph{position:relative;width:100%;max-width:330px;aspect-ratio:9/18.5;border-radius:46px;padding:9px;justify-self:center;display:block;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px);box-shadow:0 50px 110px rgba(0,0,0,.7)}
+.ph .scr{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#000}
+.ph video,.ph .vf{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1) brightness(.55)}
+.ph .vf{background:radial-gradient(60% 40% at 50% 30%,#3a3a3a,#000)}
+.ph .in1,.ph .in2{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.ph .in1{font-family:Georgia,serif;font-size:18px;color:#ddd;animation:a1 8s infinite}
+.ph .in2{animation:a2 8s infinite}
+@keyframes a1{0%,30%{opacity:1}36%,100%{opacity:0}}
+@keyframes a2{0%,34%{opacity:0;transform:translateY(16px)}42%,94%{opacity:1;transform:none}100%{opacity:0}}
+.ph .pav{width:104px;height:104px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.25)}
+.ph .pn{font-size:28px;font-weight:700;margin-top:14px;color:#fff;text-shadow:0 0 20px rgba(255,255,255,.4)}
+.ph .pb{display:flex;gap:8px;margin-top:12px}
+.ph .pb img{width:26px;height:26px;object-fit:contain}
+.ph .pu{position:absolute;left:0;right:0;bottom:20px;text-align:center;font-size:13px;color:#aaa}
+.ph .live{position:absolute;top:20px;left:20px;background:#f2f2f2;color:#0a0a0b;font-weight:700;font-size:12px;padding:3px 9px;border-radius:999px}
+.me{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:60px;align-items:center}
+.me>div>p{color:#c9c9cc;max-width:32em;margin:0 0 26px;font-size:18px}
+.sp{margin:0 0 30px;border-top:1px solid rgba(255,255,255,.12)}
+.sp div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.sp dt{color:var(--mut)}.sp dd{margin:0;font-weight:500}
+.ph .uid{display:inline-block;margin-top:8px;font-size:12px;color:#bbb}
+@media(max-width:900px){.me{grid-template-columns:minmax(0,1fr);gap:44px}}
+@media(max-width:480px){.sp div{grid-template-columns:112px minmax(0,1fr)}}
+
+.co{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(30px,5vw,64px);align-items:center;padding:clamp(28px,5vw,56px)}
+.co h2.h{margin-bottom:22px;font-size:clamp(38px,5.4vw,72px)}
+.co p{color:#d0d0d3;margin:0 0 18px;font-size:18px}
+.tagl{display:grid;gap:6px;margin:26px 0 30px;font-weight:700;font-size:clamp(22px,2.6vw,30px);letter-spacing:-.02em}
+.tagl span{display:flex;align-items:center;gap:12px;opacity:var(--o)}.tagl b{font-size:14px;letter-spacing:.04em;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);border-radius:7px;padding:3px 9px}
+.cc{display:block;border-radius:24px;overflow:hidden;background:#0d0d0f;border:1px dashed rgba(255,255,255,.28);transition:border-color .3s,transform .35s ease-out}
+a.cc{border-style:solid}a.cc:hover{border-color:#fff}
+.cc .bn{height:150px;background:radial-gradient(70% 120% at 70% 0,rgba(255,255,255,.2),transparent 60%),repeating-linear-gradient(115deg,#0c0c0d 0 18px,#1d1d20 26px 34px)}
+.cc .bd{padding:0 24px 26px}
+.cc .ic{width:76px;height:76px;border-radius:20px;margin-top:-38px;background:#0a0a0b;border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;font-family:Unb;font-weight:900;font-size:30px}
+.cc h3{font-family:Unb;font-weight:900;font-size:26px;margin:16px 0 6px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;line-height:1.15}
+.cc h3 b{font:700 13px SG,sans-serif;letter-spacing:.05em;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);border-radius:7px;padding:3px 9px}
+.cc p{margin:0 0 18px;font-size:16px;color:#b9b9bd}
+.cc .go{display:inline-flex;min-height:44px;align-items:center;padding:0 20px;border-radius:999px;font-weight:700;font-size:15px;border:1px solid rgba(255,255,255,.18);color:#b9b9bd}
+a.cc .go{background:#f2f2f2;color:#0a0a0b;border-color:#f2f2f2}
+@media(max-width:900px){.co{grid-template-columns:minmax(0,1fr)}}
+
+.end{text-align:center;padding:clamp(40px,7vw,80px) 24px}.end h2.h{margin:0 0 14px}.end p{color:var(--mut);margin:0 0 30px}.end .cta{justify-content:center}
+footer{border-top:1px solid rgba(255,255,255,.08);padding:24px 0;color:#8b8b91;font-size:14px;background:rgba(10,10,11,.6)}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap}footer .r2{margin-left:auto;display:flex;gap:18px}footer a:hover{color:#fff}
+section{scroll-margin-top:20px;padding:70px 0}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div><div class="amb" aria-hidden="true"><i></i><i></i><i></i></div><div class="grain" aria-hidden="true"></div>
+<nav aria-label="Main"><div class="wrap"><a class="bk" href="../">← kenji</a><a class="lg" href="#top">noiz</a><div class="l"><a class="hd" href="#what">what it does</a><a class="hd" href="#price">price</a><a href="#gott">my page</a><a href="#collective">collective</a></div></div></nav>
+
+<main id="top">
+<header class="hero"><div class="wrap">
+  <div class="kick rv"><i></i>I lead community &amp; growth at noiz.bio</div>
+  <h1 class="h rv"><span>What is</span><b>noiz.bio?</b></h1>
+  <p class="rv">One link for everything you are online. You design the page yourself, so it looks like you and not like everybody else's list of links.</p>
+  <div class="cta rv"><a class="btn r mag" href="https://noiz.bio">get your own page</a><a class="btn g mag" href="#gott">see mine</a></div>
+</div><div class="eq" id="eq" aria-hidden="true"></div></header>
+
+<section style="padding:0 0 40px"><div class="wrap">
+  <div class="nums glass rv"><div><b>19,000+</b><span>people on noiz</span></div><div><b>157</b><span>features</span></div><div><b>€0</b><span>to start</span></div><div><b>€4.99</b><span>premium, paid once</span></div></div>
+  <p class="src">Numbers from noiz.bio, December 2026.</p>
+</div></section>
+
+<section id="what"><div class="wrap">
+  <div class="rv"><h2 class="h">What it <em>does</em></h2></div>
+  <div class="can">
+    <div class="c w glass rv tilt"><div class="v" aria-hidden="true"><div class="sw"><i></i><i></i><i></i><i></i></div></div><h3>It moves</h3><p>22 animated backgrounds, or your own image or video. Add fonts, cursors, card effects and a screen people have to click to get in.</p></div>
+    <div class="c w glass rv tilt"><div class="v" aria-hidden="true"><div class="ly"><span>your song plays</span><span>and the lyrics light up</span><span>line by line</span></div></div><h3>It plays your music</h3><p>Upload a track with synced lyrics, or embed Spotify, Apple Music and YouTube.</p></div>
+    <div class="c glass rv tilt"><div class="v" aria-hidden="true"><div class="pills"><span>Steam</span><span>YouTube</span><span>TikTok</span><span>Twitch</span><span>Roblox</span><span>GitHub</span></div></div><h3>Live cards</h3><p>Your other accounts show up with their current stats, not just as a button.</p></div>
+    <div class="c glass rv tilt"><div class="v" aria-hidden="true"><div class="st"><img src="../img/avatar.jpg" alt=""><span><b>n.gott</b><small>online on Discord</small></span></div></div><h3>It knows Discord</h3><p>Sign in with Discord, show your status live and post your page in any chat with /noiz.</p></div>
+    <div class="c glass rv tilt"><div class="v" aria-hidden="true"><div class="bars"><i style="--p:28%;--n:0"></i><i style="--p:44%;--n:1"></i><i style="--p:36%;--n:2"></i><i style="--p:60%;--n:3"></i><i style="--p:52%;--n:4"></i><i style="--p:78%;--n:5"></i><i style="--p:70%;--n:6"></i><i style="--p:100%;--n:7"></i></div></div><h3>You see what works</h3><p>Unlimited links, and analytics that show who came, from where, and what they clicked.</p></div>
+    <div class="c glass rv tilt" style="grid-column:1/-1"><div class="v" style="height:auto;margin-bottom:16px"><div class="id">UID <em>#26</em></div></div><h3>Names are trophies</h3><p>Names start at a single character, and every account gets a number in the order people joined. Mine is 26.</p></div>
+  </div>
+</div></section>
+
+<section id="price"><div class="wrap">
+  <div class="rv"><h2 class="h">No <em>subscription</em></h2></div>
+  <div class="pr"><div class="glass rv"><h3>Free</h3><b>€0</b><small>forever</small><p>A complete page: unlimited links, analytics, music with lyrics, live cards and your own background. You can import your links from Linktree.</p></div>
+  <div class="glass pw rv"><h3>Premium</h3><b>€4.99</b><small>one payment, it stays yours</small><p>Animated backgrounds, your own fonts, more layouts and effects, custom cursors and more songs.</p></div></div>
+</div></section>
+
+<section id="gott"><div class="wrap me">
+  <div class="rv">
+    <h2 class="h">My page, <em>/gott</em></h2>
+    <p>This is how it can look. Click through the entry line and you land on a full video with my badges.</p>
+    <dl class="sp"><div><dt>address</dt><dd>noiz.bio/gott</dd></div><div><dt>also opens at</dt><dd>adore.wtf/gott</dd></div><div><dt>number</dt><dd>UID #26</dd></div><div><dt>entry line</dt><dd>“i am justice”</dd></div><div><dt>background</dt><dd>my own video, with sound</dd></div><div><dt>badges</dt><dd>three custom ones</dd></div></dl>
+    <a class="btn r mag" href="https://noiz.bio/gott">open noiz.bio/gott</a>
+  </div>
+  <a class="ph rv" href="https://noiz.bio/gott" aria-label="Preview of my noiz page, opens noiz.bio/gott"><div class="scr">
+    <video id="nv" muted loop playsinline autoplay preload="metadata"></video><div class="vf" id="vf"></div>
+    <span class="live">● live</span>
+    <div class="in1">i am justice</div>
+    <div class="in2"><img class="pav" id="av" alt=""><div class="pn">all mighty</div><span class="uid">UID #26</span><div class="pb" id="pb"></div></div>
+    <div class="pu">noiz.bio/gott</div>
+  </div></a>
+</div></section>
+
+<section id="collective"><div class="wrap">
+  <div class="co glass rv">
+    <div>
+      <h2 class="h">What’s a <em>collective?</em></h2>
+      <p>A collective is a page for a whole group: its name, its look, its members and its links in one place. Starting or joining one is free.</p>
+      <p>Everyone in it can wear its tag next to their name. You can be in several, but you wear one tag at a time.</p>
+      <div class="tagl" aria-hidden="true"><span style="--o:1">yourname <b>TEAM</b></span><span style="--o:.5">yourname <b>FRIENDS</b></span><span style="--o:.22">yourname <b>CULT</b></span></div>
+      <a class="btn g mag" href="https://collectives.noiz.bio/">explore collectives</a>
+    </div>
+    <div id="mine"></div>
+  </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap"><div class="end glass rv">
+  <h2 class="h">Make some <em>noise</em></h2><p>Pick a name before somebody else does.</p>
+  <div class="cta"><a class="btn r mag" href="https://noiz.bio">claim your name</a><a class="btn g mag" href="https://discord.gg/noiz">join the noiz Discord</a></div>
+</div></div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 kenji</span><span class="r2"><a href="../">kenji</a><a href="../luvless/">Luvless bot</a></span></div></footer>
+
+<script>
+{
+// ===== MEIN COLLECTIVE =====
+// Sobald der Link da ist, hier eintragen. Solange url leer ist, steht auf der Karte "coming soon".
+const COLLECTIVE={url:'',name:'My collective',tag:'',text:''};
+const c=COLLECTIVE,el=(t,cl,x)=>{const e=document.createElement(t);if(cl)e.className=cl;if(x)e.textContent=x;return e};
+const card=el(c.url?'a':'div','cc tilt');if(c.url)card.href=c.url;
+const bd=el('div','bd'),h=el('h3','',c.name);h.append(el('b','',c.url?(c.tag||'LIVE'):'SOON'));
+bd.append(el('div','ic',c.url?c.name[0].toUpperCase():'?'),h,el('p','',c.url?(c.text||'Come in and wear the tag.'):'I am still setting mine up. The link will be right here.'),el('span','go',c.url?'open collective':'coming soon'));
+card.append(el('div','bn'),bd);document.getElementById('mine').append(card);
+
+const R2='https://r2.noiz.bio/',U='/7face95f-2319-4e3a-af42-13104bb0ae24/';
+const av=document.getElementById('av');av.onerror=()=>{av.onerror=null;av.src='../img/noiz-av.jpg'};av.src=R2+'avatar'+U+'1793841690701/1280.webp';
+document.getElementById('pb').innerHTML=['1796271705548081497612123323340083542599579','1796171812703018603785741901099582619034203','1796271834222301380616439880488203153460607'].map(b=>`<img src="${R2}custom_badge_icon${U}${b}/original.webp" alt="" onerror="this.remove()">`).join('');
+const v=document.getElementById('nv');v.oncanplay=()=>{document.getElementById('vf').style.display='none'};v.src=R2+'video'+U+'1797554096693423796051125553916170839279081/original.mp4';
+
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const eq=document.getElementById('eq'),n=innerWidth<700?34:72;
+eq.innerHTML=Array.from({length:n},(_,i)=>{const x=i/(n-1),a=.18+.62*Math.abs(Math.sin(x*9.4+.6)*Math.sin(x*3.3+.4))+.16*Math.abs(Math.sin(i*2.7));return `<i style="--h:${Math.min(1,a).toFixed(2)};--t:${(.7+((i*37)%50)/50).toFixed(2)}s;--d:-${((i*53)%90)/50}s"></i>`}).join('');
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const nv=document.querySelector('nav'),prog=document.getElementById('prog');
+const onScroll=()=>{nv.classList.toggle('sc',scrollY>40);const H=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${H>0?scrollY/H:0})`};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+if(fine&&!still){
+ document.querySelectorAll('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.25}px ${(e.clientY-r.top-r.height/2)*.35}px`});b.addEventListener('pointerleave',()=>{b.style.translate='0 0'})});
+ document.querySelectorAll('.tilt').forEach(t=>{t.addEventListener('pointermove',e=>{const r=t.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;t.style.transform=`perspective(1100px) rotateY(${px*6}deg) rotateX(${-py*6}deg)`});t.addEventListener('pointerleave',()=>{t.style.transform=''})});
+}
+}
+</script>
+</body>
+</html>
